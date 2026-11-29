@@ -1,0 +1,38 @@
+SBA EXCEL RISK INPUTS VALIDATION — SMOOTHED V2
+2026-11-23T05:16:19.161673+00:00
+Rows: 10,584; columns: 35
+Historical configuration: [(datetime.date(2020, 10, 1), datetime.date(2023, 9, 30), '2026-11-23T03:09:03.176690+00:00')]
+Smoothing records: 200
+PASS: Lookup keys are unique
+PASS: Every target and vintage has all 36 months
+PASS: All target groups were exported
+PASS: Monthly record balances reconcile
+PASS: Weights are valid and preserve loan-size benchmarks
+PASS: Valid competing rates: observed_count_chargeoff_rate
+PASS: Valid competing rates: observed_approval_weighted_chargeoff_rate
+PASS: Valid competing rates: size_tier_count_chargeoff_rate
+PASS: Valid competing rates: size_tier_approval_weighted_chargeoff_rate
+PASS: Valid competing rates: blended_count_chargeoff_rate
+PASS: Valid competing rates: blended_approval_weighted_chargeoff_rate
+PASS: Blended rates lie between segment and size-tier rates
+
+INITIAL SEGMENT WEIGHT SUMMARY
+FY | Groups | Zero-chargeoff groups retained | Low-chargeoff groups | Min weight | Median weight | Max weight
+2021 | 98 | 58 | 89 | 0.005 | 0.5186 | 0.8909
+2022 | 99 | 46 | 82 | 0.005 | 0.4845 | 0.8913
+2023 | 97 | 39 | 79 | 0.005 | 0.4832 | 0.9043
+
+INTERPRETATION
+No segment is replaced because it has too few charge-offs. Zero-event observations are preserved.
+Monthly weight = segment beginning records / (segment beginning records + smoothing records).
+Both competing events use the same weight. Count support also sets the weight for approval-weighted rates; this is a heuristic, not dollar effective sample size.
+Benchmark: same loan-size tier and same fiscal vintage. It includes the target industry and is not independent.
+Smoothing strength is an assumption, not a fitted parameter or a substitute for uncertainty analysis.
+Observed NULL rates mean no records remain at risk. A blended rate then uses the size-tier benchmark if available. If that benchmark is exhausted, blended rates remain NULL.
+Counts and original approvals repeat across months. Benchmark statistics also repeat across industries. Do not sum these repeated totals.
+Original-approval-weighted rates are not measured outstanding-balance hazards or calibrated default probabilities.
+Repayment includes ordinary maturity. These are not ready-to-use early-prepayment assumptions.
+Smoothing does not resolve loan-term differences, unobserved payment cessation, or future economic changes.
+Loss severity, guarantee recoveries, funding, taxes, and terminal values remain separate model assumptions.
+This replaces the earlier fallback CSV schema. sba_clean.csv and database views are unchanged.
+Rerun this export after upstream scripts that overwrite sba_risk_assumptions.csv.

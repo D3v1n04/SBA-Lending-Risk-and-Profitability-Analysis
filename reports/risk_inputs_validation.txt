@@ -1,0 +1,283 @@
+SBA RISK INPUT VALIDATION
+
+Generated UTC: 2026-11-23T03:09:03.171348+00:00
+
+Historical disbursements: 2020-10-01 through 2023-09-30.
+
+Recent reporting window is unchanged. sba_clean.csv is not modified.
+
+Annual disbursement vintages remain separate. No pooled baseline is automatically selected.
+
+Fractions use 0.025 for 2.5%. Format them as percentages in Excel.
+
+Outcomes are reported charge-offs and repayments, not delinquency, lifetime PD or early prepayment.
+
+The same records recur across dimension families and horizons. Never add those counts together.
+
+Small-sample (<200) and low-event (<10) flags are review heuristics. Low-event groups are not automatically dropped or replaced.
+
+Wilson intervals are illustrative binomial intervals. They do not adjust for clustering, duplicates, exclusions or economic shifts.
+
+Portfolio reference keys identify broader same-vintage/product/horizon benchmarks. They do not implement an automatic fallback.
+
+Lender IDs are not reconciled parent-bank groups. Industry comparisons are not adjusted for borrower mix.
+
+Amounts are original approvals, not outstanding balances, disbursements or realized bank losses.
+
+PASS: 135,875 historical records reconcile across five dimensions and three horizons. CSV rows: 19,065. Lookup keys unique.
+
+PORTFOLIO REFERENCE: separate vintage/product/horizon
+
+risk_lookup_key | dimension | segment | disbursement_fiscal_year | revolver_indicator | horizon_months | sample_records | original_approval_dollars | chargeoff_records | repaid_records | observed_chargeoff_fraction | observed_repayment_fraction | wilson_lower_fraction | wilson_upper_fraction | small_sample_review | low_event_count_review | portfolio_reference_key
+
+Portfolio|All|2021|N|12 | Portfolio | All | 2021 | N | 12 | 34125 | 27489463600.00 | 1 | 1159 | 2.9304029304029305e-05 | 0.03396336996336996 | 5.172766399683317e-06 | 0.0001659903826009555 | False | True | Portfolio|All|2021|N|12
+
+Portfolio|All|2021|N|24 | Portfolio | All | 2021 | N | 24 | 34125 | 27489463600.00 | 63 | 3781 | 0.0018461538461538461 | 0.1107985347985348 | 0.0014433513716995228 | 0.0023611023956384234 | False | False | Portfolio|All|2021|N|24
+
+Portfolio|All|2021|N|36 | Portfolio | All | 2021 | N | 36 | 34125 | 27489463600.00 | 228 | 7198 | 0.0066813186813186815 | 0.21093040293040294 | 0.005870753246328515 | 0.007602941682713556 | False | False | Portfolio|All|2021|N|36
+
+Portfolio|All|2021|Y|12 | Portfolio | All | 2021 | Y | 12 | 9658 | 1520218000.00 | 3 | 371 | 0.00031062331745703044 | 0.03841375025885276 | 0.00010564354362329067 | 0.0009129614395095314 | False | True | Portfolio|All|2021|Y|12
+
+Portfolio|All|2021|Y|24 | Portfolio | All | 2021 | Y | 24 | 9658 | 1520218000.00 | 46 | 1193 | 0.004762890867674467 | 0.12352453924207911 | 0.003572895210052369 | 0.006346704382638117 | False | False | Portfolio|All|2021|Y|24
+
+Portfolio|All|2021|Y|36 | Portfolio | All | 2021 | Y | 36 | 9658 | 1520218000.00 | 125 | 2303 | 0.012942638227376268 | 0.23845516670118036 | 0.010874224645921913 | 0.015398365043397767 | False | False | Portfolio|All|2021|Y|36
+
+Portfolio|All|2022|N|12 | Portfolio | All | 2022 | N | 12 | 32168 | 24331830600.00 | 21 | 955 | 0.000652822680925143 | 0.02968788858492912 | 0.00042704207926752124 | 0.0009978561460177854 | False | False | Portfolio|All|2022|N|12
+
+Portfolio|All|2022|N|24 | Portfolio | All | 2022 | N | 24 | 32168 | 24331830600.00 | 195 | 2982 | 0.006061924894304899 | 0.09270082069137031 | 0.005270647949162762 | 0.006971162914409311 | False | False | Portfolio|All|2022|N|24
+
+Portfolio|All|2022|N|36 | Portfolio | All | 2022 | N | 36 | 32168 | 24331830600.00 | 534 | 5509 | 0.016600348172096494 | 0.17125714996269584 | 0.015260696604903087 | 0.01805544405395183 | False | False | Portfolio|All|2022|N|36
+
+Portfolio|All|2022|Y|12 | Portfolio | All | 2022 | Y | 12 | 11389 | 1376899700.00 | 7 | 313 | 0.0006146281499692685 | 0.027482658705768725 | 0.0002977584772835205 | 0.0012682775150013187 | False | True | Portfolio|All|2022|Y|12
+
+Portfolio|All|2022|Y|24 | Portfolio | All | 2022 | Y | 24 | 11389 | 1376899700.00 | 98 | 989 | 0.008604794099569761 | 0.08683817718851523 | 0.007066384394460413 | 0.010474595021947869 | False | False | Portfolio|All|2022|Y|24
+
+Portfolio|All|2022|Y|36 | Portfolio | All | 2022 | Y | 36 | 11389 | 1376899700.00 | 276 | 1953 | 0.024233909913074017 | 0.17148125384142593 | 0.021566042387836704 | 0.027222628561472374 | False | False | Portfolio|All|2022|Y|36
+
+Portfolio|All|2023|N|12 | Portfolio | All | 2023 | N | 12 | 33616 | 21937063300.00 | 21 | 825 | 0.0006247025226082817 | 0.02454188481675393 | 0.0004086457861183284 | 0.0009548823513848536 | False | False | Portfolio|All|2023|N|12
+
+Portfolio|All|2023|N|24 | Portfolio | All | 2023 | N | 24 | 33616 | 21937063300.00 | 309 | 2605 | 0.00919205140409329 | 0.07749286054259877 | 0.008226454922203825 | 0.010269813067351486 | False | False | Portfolio|All|2023|N|24
+
+Portfolio|All|2023|N|36 | Portfolio | All | 2023 | N | 36 | 33616 | 21937063300.00 | 790 | 5093 | 0.023500713945740125 | 0.15150523560209425 | 0.02193491878595642 | 0.025175404303727618 | False | False | Portfolio|All|2023|N|36
+
+Portfolio|All|2023|Y|12 | Portfolio | All | 2023 | Y | 12 | 14919 | 1721062300.00 | 10 | 377 | 0.0006702862122126147 | 0.025269790200415577 | 0.0003641338296068781 | 0.0012335243536710303 | False | False | Portfolio|All|2023|Y|12
+
+Portfolio|All|2023|Y|24 | Portfolio | All | 2023 | Y | 24 | 14919 | 1721062300.00 | 182 | 1237 | 0.01219920906226959 | 0.08291440445070045 | 0.010559023310647975 | 0.014090544771613249 | False | False | Portfolio|All|2023|Y|24
+
+Portfolio|All|2023|Y|36 | Portfolio | All | 2023 | Y | 36 | 14919 | 1721062300.00 | 647 | 2370 | 0.043367517930156176 | 0.1588578322943897 | 0.04021493238298994 | 0.04675520606570872 | False | False | Portfolio|All|2023|Y|36
+
+INDUSTRY TERM LOANS: 36-month observed outcomes
+
+risk_lookup_key | dimension | segment | disbursement_fiscal_year | revolver_indicator | horizon_months | sample_records | original_approval_dollars | chargeoff_records | repaid_records | observed_chargeoff_fraction | observed_repayment_fraction | wilson_lower_fraction | wilson_upper_fraction | small_sample_review | low_event_count_review | portfolio_reference_key
+
+Industry|44-45|2021|N|36 | Industry | 44-45 | 2021 | N | 36 | 5051 | 4413961800.00 | 25 | 950 | 0.004949514947535142 | 0.18808156800633538 | 0.003354835835258621 | 0.007296655202561437 | False | False | Portfolio|All|2021|N|36
+
+Industry|72|2021|N|36 | Industry | 72 | 2021 | N | 36 | 4728 | 4869974100.00 | 26 | 1021 | 0.005499153976311337 | 0.21594754653130288 | 0.003755585155654832 | 0.008045655190175848 | False | False | Portfolio|All|2021|N|36
+
+Industry|62|2021|N|36 | Industry | 62 | 2021 | N | 36 | 3673 | 3209934800.00 | 18 | 669 | 0.004900626191124422 | 0.18213994010345766 | 0.003102157579327158 | 0.007733664121558734 | False | False | Portfolio|All|2021|N|36
+
+Industry|81|2021|N|36 | Industry | 81 | 2021 | N | 36 | 3088 | 2250946400.00 | 17 | 584 | 0.005505181347150259 | 0.18911917098445596 | 0.003440035948884956 | 0.008799142151312672 | False | False | Portfolio|All|2021|N|36
+
+Industry|23|2021|N|36 | Industry | 23 | 2021 | N | 36 | 2914 | 1869056100.00 | 43 | 650 | 0.014756348661633494 | 0.2230610844200412 | 0.010973731594738892 | 0.019816699249759318 | False | False | Portfolio|All|2021|N|36
+
+Industry|54|2021|N|36 | Industry | 54 | 2021 | N | 36 | 2581 | 1813094400.00 | 15 | 542 | 0.00581170089112747 | 0.20999612553273925 | 0.003525137390035913 | 0.009567192909816889 | False | False | Portfolio|All|2021|N|36
+
+Industry|31-33|2021|N|36 | Industry | 31-33 | 2021 | N | 36 | 2355 | 2346344200.00 | 8 | 471 | 0.003397027600849257 | 0.2 | 0.0017223090258126354 | 0.006689277407121225 | False | True | Portfolio|All|2021|N|36
+
+Industry|48-49|2021|N|36 | Industry | 48-49 | 2021 | N | 36 | 2210 | 1017907500.00 | 19 | 665 | 0.008597285067873304 | 0.3009049773755656 | 0.005510782685848476 | 0.013389214495521683 | False | False | Portfolio|All|2021|N|36
+
+Industry|56|2021|N|36 | Industry | 56 | 2021 | N | 36 | 1772 | 889020800.00 | 27 | 380 | 0.015237020316027089 | 0.2144469525959368 | 0.010492670193305803 | 0.02207870328955438 | False | False | Portfolio|All|2021|N|36
+
+Industry|42|2021|N|36 | Industry | 42 | 2021 | N | 36 | 1306 | 1338751100.00 | 10 | 277 | 0.007656967840735069 | 0.2120980091883614 | 0.004164345114025783 | 0.014037550443421774 | False | False | Portfolio|All|2021|N|36
+
+Industry|53|2021|N|36 | Industry | 53 | 2021 | N | 36 | 1120 | 1017167000.00 | 6 | 255 | 0.005357142857142857 | 0.22767857142857142 | 0.002457436881283446 | 0.01163849977028738 | False | True | Portfolio|All|2021|N|36
+
+Industry|71|2021|N|36 | Industry | 71 | 2021 | N | 36 | 997 | 678242300.00 | 5 | 193 | 0.0050150451354062184 | 0.19358074222668004 | 0.002143941350049886 | 0.011686019355020729 | False | True | Portfolio|All|2021|N|36
+
+Industry|52|2021|N|36 | Industry | 52 | 2021 | N | 36 | 890 | 670575500.00 | 3 | 216 | 0.0033707865168539327 | 0.24269662921348314 | 0.0011469987683550803 | 0.009863453195393307 | False | True | Portfolio|All|2021|N|36
+
+Industry|11|2021|N|36 | Industry | 11 | 2021 | N | 36 | 549 | 404675000.00 | 1 | 136 | 0.0018214936247723133 | 0.24772313296903462 | 0.0003216024735067825 | 0.010244896140201012 | False | True | Portfolio|All|2021|N|36
+
+Industry|61|2021|N|36 | Industry | 61 | 2021 | N | 36 | 432 | 281342600.00 | 4 | 97 | 0.009259259259259259 | 0.22453703703703703 | 0.003606411424066603 | 0.02356309235895915 | False | True | Portfolio|All|2021|N|36
+
+Industry|51|2021|N|36 | Industry | 51 | 2021 | N | 36 | 284 | 262329800.00 | 0 | 57 | 0.0 | 0.2007042253521127 | 8.557857293341429e-19 | 0.013346229315012148 | False | True | Portfolio|All|2021|N|36
+
+Industry|21|2021|N|36 | Industry | 21 | 2021 | N | 36 | 78 | 88324400.00 | 0 | 19 | 0.0 | 0.24358974358974358 | 3.3065930071306267e-18 | 0.04693945377411977 | True | True | Portfolio|All|2021|N|36
+
+Industry|22|2021|N|36 | Industry | 22 | 2021 | N | 36 | 58 | 37909500.00 | 1 | 11 | 0.017241379310344827 | 0.1896551724137931 | 0.0030499598845417693 | 0.09141072677298324 | True | True | Portfolio|All|2021|N|36
+
+Industry|55|2021|N|36 | Industry | 55 | 2021 | N | 36 | 34 | 28559900.00 | 0 | 4 | 0.0 | 0.11764705882352941 | 6.23447192330255e-18 | 0.10151790621961015 | True | True | Portfolio|All|2021|N|36
+
+Industry|92|2021|N|36 | Industry | 92 | 2021 | N | 36 | 5 | 1346400.00 | 0 | 1 | 0.0 | 0.2 | 0.0 | 0.43449149475208104 | True | True | Portfolio|All|2021|N|36
+
+Industry|72|2022|N|36 | Industry | 72 | 2022 | N | 36 | 5082 | 4932015600.00 | 61 | 845 | 0.012003148366784731 | 0.16627312081857537 | 0.009356190470707848 | 0.015387324938816508 | False | False | Portfolio|All|2022|N|36
+
+Industry|44-45|2022|N|36 | Industry | 44-45 | 2022 | N | 36 | 4323 | 3572083900.00 | 72 | 621 | 0.016655100624566273 | 0.1436502428868841 | 0.013246902224591954 | 0.020921577619920962 | False | False | Portfolio|All|2022|N|36
+
+Industry|62|2022|N|36 | Industry | 62 | 2022 | N | 36 | 3290 | 2668148600.00 | 36 | 499 | 0.01094224924012158 | 0.15167173252279637 | 0.00791435636686732 | 0.015110916008100559 | False | False | Portfolio|All|2022|N|36
+
+Industry|81|2022|N|36 | Industry | 81 | 2022 | N | 36 | 3133 | 2084305900.00 | 48 | 476 | 0.015320778806255984 | 0.15193105649537184 | 0.011575252022658593 | 0.020253451090689555 | False | False | Portfolio|All|2022|N|36
+
+Industry|23|2022|N|36 | Industry | 23 | 2022 | N | 36 | 2794 | 1695566700.00 | 57 | 557 | 0.02040085898353615 | 0.19935576234788832 | 0.015779816341946504 | 0.026338936914134893 | False | False | Portfolio|All|2022|N|36
+
+Industry|54|2022|N|36 | Industry | 54 | 2022 | N | 36 | 2409 | 1577626300.00 | 64 | 425 | 0.026567040265670402 | 0.1764217517642175 | 0.020859927182372954 | 0.033781703664840554 | False | False | Portfolio|All|2022|N|36
+
+Industry|31-33|2022|N|36 | Industry | 31-33 | 2022 | N | 36 | 2116 | 1847780100.00 | 21 | 350 | 0.00992438563327032 | 0.16540642722117202 | 0.006500273799546274 | 0.015124738182481058 | False | False | Portfolio|All|2022|N|36
+
+Industry|48-49|2022|N|36 | Industry | 48-49 | 2022 | N | 36 | 2026 | 808601800.00 | 52 | 478 | 0.02566633761105627 | 0.23593287265547877 | 0.01962615799093053 | 0.03350192845680017 | False | False | Portfolio|All|2022|N|36
+
+Industry|56|2022|N|36 | Industry | 56 | 2022 | N | 36 | 1601 | 824230100.00 | 33 | 278 | 0.02061211742660837 | 0.1736414740787008 | 0.014714073465934377 | 0.028805237100292227 | False | False | Portfolio|All|2022|N|36
+
+Industry|42|2022|N|36 | Industry | 42 | 2022 | N | 36 | 1183 | 1221757300.00 | 19 | 212 | 0.016060862214708368 | 0.17920540997464074 | 0.010305747632255597 | 0.024948830569249972 | False | False | Portfolio|All|2022|N|36
+
+Industry|71|2022|N|36 | Industry | 71 | 2022 | N | 36 | 1104 | 714157500.00 | 19 | 191 | 0.017210144927536232 | 0.17300724637681159 | 0.011045007011562273 | 0.0267235692903206 | False | False | Portfolio|All|2022|N|36
+
+Industry|53|2022|N|36 | Industry | 53 | 2022 | N | 36 | 1056 | 893878500.00 | 23 | 193 | 0.021780303030303032 | 0.18276515151515152 | 0.014556465735486503 | 0.03247093911444579 | False | False | Portfolio|All|2022|N|36
+
+Industry|52|2022|N|36 | Industry | 52 | 2022 | N | 36 | 688 | 432218500.00 | 12 | 146 | 0.01744186046511628 | 0.21220930232558138 | 0.010005034222274124 | 0.030237703421718373 | False | False | Portfolio|All|2022|N|36
+
+Industry|61|2022|N|36 | Industry | 61 | 2022 | N | 36 | 506 | 313642900.00 | 10 | 82 | 0.019762845849802372 | 0.16205533596837945 | 0.010769411521839658 | 0.0359933477351531 | False | False | Portfolio|All|2022|N|36
+
+Industry|11|2022|N|36 | Industry | 11 | 2022 | N | 36 | 427 | 381477700.00 | 0 | 68 | 0.0 | 0.1592505854800937 | 8.596279052929158e-19 | 0.008916502027659354 | False | True | Portfolio|All|2022|N|36
+
+Industry|51|2022|N|36 | Industry | 51 | 2022 | N | 36 | 260 | 190708700.00 | 6 | 48 | 0.023076923076923078 | 0.18461538461538463 | 0.010618140573280213 | 0.04942394528429493 | False | True | Portfolio|All|2022|N|36
+
+Industry|21|2022|N|36 | Industry | 21 | 2022 | N | 36 | 83 | 93282000.00 | 0 | 23 | 0.0 | 0.27710843373493976 | 0.0 | 0.04423686343872062 | True | True | Portfolio|All|2022|N|36
+
+Industry|22|2022|N|36 | Industry | 22 | 2022 | N | 36 | 38 | 20270800.00 | 1 | 10 | 0.02631578947368421 | 0.2631578947368421 | 0.004660467553530053 | 0.13495178436800256 | True | True | Portfolio|All|2022|N|36
+
+Industry|55|2022|N|36 | Industry | 55 | 2022 | N | 36 | 37 | 53613700.00 | 0 | 3 | 0.0 | 0.08108108108108109 | 6.286214899626054e-18 | 0.09406095745514378 | True | True | Portfolio|All|2022|N|36
+
+Industry|92|2022|N|36 | Industry | 92 | 2022 | N | 36 | 12 | 6464000.00 | 0 | 4 | 0.0 | 0.3333333333333333 | 0.0 | 0.2425007574992425 | True | True | Portfolio|All|2022|N|36
+
+Industry|72|2023|N|36 | Industry | 72 | 2023 | N | 36 | 5236 | 4190699700.00 | 95 | 725 | 0.018143621084797557 | 0.13846447669977083 | 0.014865712521249958 | 0.022128077520036787 | False | False | Portfolio|All|2023|N|36
+
+Industry|44-45|2023|N|36 | Industry | 44-45 | 2023 | N | 36 | 4276 | 3152439500.00 | 98 | 603 | 0.022918615528531337 | 0.14101964452759588 | 0.018843099333861107 | 0.027850591385907588 | False | False | Portfolio|All|2023|N|36
+
+Industry|23|2023|N|36 | Industry | 23 | 2023 | N | 36 | 3349 | 1770518700.00 | 102 | 582 | 0.030456852791878174 | 0.17378321887130488 | 0.025153330458857395 | 0.03683635614011585 | False | False | Portfolio|All|2023|N|36
+
+Industry|81|2023|N|36 | Industry | 81 | 2023 | N | 36 | 3312 | 1869400300.00 | 65 | 487 | 0.0196256038647343 | 0.14704106280193235 | 0.015428102185830598 | 0.024936190245991238 | False | False | Portfolio|All|2023|N|36
+
+Industry|62|2023|N|36 | Industry | 62 | 2023 | N | 36 | 3294 | 2349308900.00 | 33 | 451 | 0.010018214936247723 | 0.1369156041287189 | 0.007142406040249881 | 0.014035566849654839 | False | False | Portfolio|All|2023|N|36
+
+Industry|54|2023|N|36 | Industry | 54 | 2023 | N | 36 | 2820 | 1572171300.00 | 76 | 421 | 0.02695035460992908 | 0.14929078014184397 | 0.021586424519044765 | 0.03360137355008207 | False | False | Portfolio|All|2023|N|36
+
+Industry|48-49|2023|N|36 | Industry | 48-49 | 2023 | N | 36 | 2056 | 793721100.00 | 103 | 335 | 0.05009727626459144 | 0.16293774319066148 | 0.04147829493960457 | 0.06039439274667189 | False | False | Portfolio|All|2023|N|36
+
+Industry|31-33|2023|N|36 | Industry | 31-33 | 2023 | N | 36 | 2039 | 1728857600.00 | 38 | 305 | 0.018636586562040217 | 0.14958312898479648 | 0.013607770334463054 | 0.025475827728157173 | False | False | Portfolio|All|2023|N|36
+
+Industry|56|2023|N|36 | Industry | 56 | 2023 | N | 36 | 1792 | 834527900.00 | 34 | 290 | 0.018973214285714284 | 0.16183035714285715 | 0.01360880756368806 | 0.02639561153429919 | False | False | Portfolio|All|2023|N|36
+
+Industry|42|2023|N|36 | Industry | 42 | 2023 | N | 36 | 1367 | 1056690200.00 | 52 | 203 | 0.038039502560351136 | 0.1485003657644477 | 0.02912519077433009 | 0.04954297920241997 | False | False | Portfolio|All|2023|N|36
+
+Industry|71|2023|N|36 | Industry | 71 | 2023 | N | 36 | 1342 | 814673500.00 | 23 | 233 | 0.01713859910581222 | 0.1736214605067064 | 0.011447091193506436 | 0.025586687521611307 | False | False | Portfolio|All|2023|N|36
+
+Industry|53|2023|N|36 | Industry | 53 | 2023 | N | 36 | 903 | 668248300.00 | 20 | 137 | 0.0221483942414175 | 0.15171650055370986 | 0.014382611316505903 | 0.03396276675172564 | False | False | Portfolio|All|2023|N|36
+
+Industry|52|2023|N|36 | Industry | 52 | 2023 | N | 36 | 577 | 364497800.00 | 16 | 122 | 0.02772963604852686 | 0.21143847487001732 | 0.017139282249729913 | 0.04456704181521309 | False | False | Portfolio|All|2023|N|36
+
+Industry|61|2023|N|36 | Industry | 61 | 2023 | N | 36 | 504 | 232807300.00 | 17 | 66 | 0.03373015873015873 | 0.13095238095238096 | 0.02116417701783907 | 0.053350396030134944 | False | False | Portfolio|All|2023|N|36
+
+Industry|11|2023|N|36 | Industry | 11 | 2023 | N | 36 | 364 | 302806600.00 | 3 | 73 | 0.008241758241758242 | 0.20054945054945056 | 0.002806770991070139 | 0.023948223550058434 | False | True | Portfolio|All|2023|N|36
+
+Industry|51|2023|N|36 | Industry | 51 | 2023 | N | 36 | 280 | 155058700.00 | 13 | 37 | 0.04642857142857143 | 0.13214285714285715 | 0.027330697626766043 | 0.07780399721711871 | False | False | Portfolio|All|2023|N|36
+
+Industry|21|2023|N|36 | Industry | 21 | 2023 | N | 36 | 58 | 48254300.00 | 0 | 16 | 0.0 | 0.27586206896551724 | 0.0 | 0.06211999689529378 | True | True | Portfolio|All|2023|N|36
+
+Industry|22|2023|N|36 | Industry | 22 | 2023 | N | 36 | 32 | 24048300.00 | 2 | 5 | 0.0625 | 0.15625 | 0.01731020319515724 | 0.20147467248003584 | True | True | Portfolio|All|2023|N|36
+
+Industry|55|2023|N|36 | Industry | 55 | 2023 | N | 36 | 10 | 7545300.00 | 0 | 2 | 0.0 | 0.2 | 0.0 | 0.2775401687666166 | True | True | Portfolio|All|2023|N|36
+
+Industry|92|2023|N|36 | Industry | 92 | 2023 | N | 36 | 5 | 788000.00 | 0 | 0 | 0.0 | 0.0 | 0.0 | 0.43449149475208104 | True | True | Portfolio|All|2023|N|36
+
+FRED raw snapshot: /Users/devin/Projects/SBA Lending Risk & Profitability Analysis/data/raw/fred/fred_20261123T030905000738Z.json
+
+FRED fetched through the SBA snapshot with a seven-day lookback allowance. Observations are currently revised data, not historical publication vintages.
+
+Initial-rate gaps are approval-date benchmark proxies. DFF is not actual funding cost; DPRIME is not a verified contractual base; DGS10 is not WACC.
+
+FRED COVERAGE
+
+series | records | first_date | last_date
+
+DPRIME | 1530 | 2020-09-24 | 2026-09-30
+
+DFF | 2198 | 2020-09-24 | 2026-09-30
+
+DGS10 | 1504 | 2020-09-24 | 2026-09-30
+
+INITIAL PRICING BENCHMARK PROXIES
+
+approval_quarter | series | records | matched_records | priced_matched_records | weighted_initial_rate_minus_benchmark_pp
+
+2023-10-01 | DFF | 12534 | 12534 | 12534 | 4.787
+
+2023-10-01 | DGS10 | 12534 | 12534 | 12534 | 5.705
+
+2023-10-01 | DPRIME | 12534 | 12534 | 12534 | 1.617
+
+2024-01-01 | DFF | 14772 | 14772 | 14772 | 4.786
+
+2024-01-01 | DGS10 | 14772 | 14772 | 14772 | 5.948
+
+2024-01-01 | DPRIME | 14772 | 14772 | 14772 | 1.616
+
+2024-04-01 | DFF | 15966 | 15966 | 15966 | 4.78
+
+2024-04-01 | DGS10 | 15966 | 15966 | 15966 | 5.67
+
+2024-04-01 | DPRIME | 15966 | 15966 | 15966 | 1.61
+
+2024-07-01 | DFF | 16859 | 16859 | 16858 | 4.734
+
+2024-07-01 | DGS10 | 16859 | 16859 | 16858 | 6.049
+
+2024-07-01 | DPRIME | 16859 | 16859 | 16858 | 1.564
+
+2024-10-01 | DFF | 15849 | 15849 | 15849 | 4.924
+
+2024-10-01 | DGS10 | 15849 | 15849 | 15849 | 5.282
+
+2024-10-01 | DPRIME | 15849 | 15849 | 15849 | 1.754
+
+2025-01-01 | DFF | 17987 | 17987 | 17983 | 4.881
+
+2025-01-01 | DGS10 | 17987 | 17987 | 17983 | 4.774
+
+2025-01-01 | DPRIME | 17987 | 17987 | 17983 | 1.711
+
+2025-04-01 | DFF | 13866 | 13866 | 13865 | 4.872
+
+2025-04-01 | DGS10 | 13866 | 13866 | 13865 | 4.817
+
+2025-04-01 | DPRIME | 13866 | 13866 | 13865 | 1.702
+
+2025-07-01 | DFF | 13045 | 13045 | 13045 | 4.785
+
+2025-07-01 | DGS10 | 13045 | 13045 | 13045 | 4.816
+
+2025-07-01 | DPRIME | 13045 | 13045 | 13045 | 1.623
+
+2025-10-01 | DFF | 8089 | 8089 | 8089 | 4.926
+
+2025-10-01 | DGS10 | 8089 | 8089 | 8089 | 4.612
+
+2025-10-01 | DPRIME | 8089 | 8089 | 8089 | 1.811
+
+2026-01-01 | DFF | 11921 | 11921 | 11921 | 4.848
+
+2026-01-01 | DGS10 | 11921 | 11921 | 11921 | 4.287
+
+2026-01-01 | DPRIME | 11921 | 11921 | 11921 | 1.738
+
+2026-04-01 | DFF | 10209 | 10209 | 10209 | 4.824
+
+2026-04-01 | DGS10 | 10209 | 10209 | 10209 | 4.032
+
+2026-04-01 | DPRIME | 10209 | 10209 | 10209 | 1.705
+
+2026-07-01 | DFF | 4430 | 4430 | 4430 | 4.808
+
+2026-07-01 | DGS10 | 4430 | 4430 | 4430 | 3.815
+
+2026-07-01 | DPRIME | 4430 | 4430 | 4430 | 1.687

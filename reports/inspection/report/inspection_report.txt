@@ -1,0 +1,508 @@
+SBA SOURCE DATA INSPECTION
+
+Polars version: 2.1.0
+
+Generated UTC: 2026-11-22T22:30:25.686283+00:00
+
+Read-only inspection. Flags require review; missing event dates can be legitimate.
+
+
+DATASET: FOIA_7a_FY2010_FY2019_asof_260930.csv
+
+SCHEMA
+column                     | source_read_type
+AsOfDate                   | String          
+Program                    | String          
+LocationID                 | String          
+BorrName                   | String          
+BorrStreet                 | String          
+BorrCity                   | String          
+BorrState                  | String          
+BorrZip                    | String          
+BankName                   | String          
+BankFDICNumber             | String          
+BankNCUANumber             | String          
+BankStreet                 | String          
+BankCity                   | String          
+BankState                  | String          
+BankZip                    | String          
+GrossApproval              | String          
+SBAGuaranteedApproval      | String          
+ApprovalDate               | String          
+ApprovalFY                 | String          
+FirstDisbursementDate      | String          
+ProcessingMethod           | String          
+InitialInterestRate        | String          
+FixedorVariableInterestInd | String          
+TermInMonths               | String          
+NaicsCode                  | String          
+NaicsDescription           | String          
+FranchiseCode              | String          
+FranchiseName              | String          
+ProjectCounty              | String          
+ProjectState               | String          
+SBADistrictOffice          | String          
+CongressionalDistrict      | String          
+BusinessType               | String          
+BusinessAge                | String          
+LoanStatus                 | String          
+PaidInFullDate             | String          
+ChargeOffDate              | String          
+GrossChargeOffAmount       | String          
+RevolverStatus             | String          
+JobsSupported              | String          
+CollateralInd              | String          
+SoldSecMrktInd             | String          
+
+MISSINGNESS
+column                     | missing_count | missing_pct          
+AsOfDate                   | 0             | 0.0                  
+Program                    | 0             | 0.0                  
+LocationID                 | 1             | 0.0001832337457924951
+BorrName                   | 0             | 0.0                  
+BorrStreet                 | 0             | 0.0                  
+BorrCity                   | 0             | 0.0                  
+BorrState                  | 0             | 0.0                  
+BorrZip                    | 0             | 0.0                  
+BankName                   | 1             | 0.0001832337457924951
+BankFDICNumber             | 39309         | 7.2027353133571905   
+BankNCUANumber             | 528060        | 96.75841180318497    
+BankStreet                 | 1             | 0.0001832337457924951
+BankCity                   | 1             | 0.0001832337457924951
+BankState                  | 1             | 0.0001832337457924951
+BankZip                    | 1             | 0.0001832337457924951
+GrossApproval              | 0             | 0.0                  
+SBAGuaranteedApproval      | 0             | 0.0                  
+ApprovalDate               | 0             | 0.0                  
+ApprovalFY                 | 0             | 0.0                  
+FirstDisbursementDate      | 67051         | 12.28600588913259    
+ProcessingMethod           | 0             | 0.0                  
+InitialInterestRate        | 0             | 0.0                  
+FixedorVariableInterestInd | 0             | 0.0                  
+TermInMonths               | 0             | 0.0                  
+NaicsCode                  | 2             | 0.0003664674915849902
+NaicsDescription           | 3             | 0.0005497012373774853
+FranchiseCode              | 498201        | 91.28723538756685    
+FranchiseName              | 498307        | 91.30665816462086    
+ProjectCounty              | 0             | 0.0                  
+ProjectState               | 0             | 0.0                  
+SBADistrictOffice          | 0             | 0.0                  
+CongressionalDistrict      | 29            | 0.005313778627982358 
+BusinessType               | 32            | 0.005863479865359843 
+BusinessAge                | 1861          | 0.3409980009198334   
+LoanStatus                 | 0             | 0.0                  
+PaidInFullDate             | 148030        | 27.12409138966305    
+ChargeOffDate              | 511207        | 93.67037348534404    
+GrossChargeOffAmount       | 0             | 0.0                  
+RevolverStatus             | 0             | 0.0                  
+JobsSupported              | 2             | 0.0003664674915849902
+CollateralInd              | 0             | 0.0                  
+SoldSecMrktInd             | 417762        | 76.54809610976434    
+
+PARSE AND RANGES
+column                | failures | minimum    | maximum   
+AsOfDate              | 0        | 2026-09-30 | 2026-09-30
+ApprovalDate          | 0        | 2009-10-01 | 2019-09-30
+FirstDisbursementDate | 0        | 2009-10-01 | 2026-06-17
+PaidInFullDate        | 0        | 2009-11-01 | 2026-08-31
+ChargeOffDate         | 0        | 2010-06-15 | 2026-10-01
+GrossApproval         | 0        | 1000.0     | 5000000.0 
+SBAGuaranteedApproval | 0        | 500.0      | 4500000.0 
+InitialInterestRate   | 0        | 0.0        | 13.5      
+TermInMonths          | 0        | 0.0        | 847.0     
+GrossChargeOffAmount  | 0        | 0.0        | 4706180.93
+JobsSupported         | 0        | 0.0        | 2150.0    
+
+CATEGORIES PROGRAM
+Program | rows  
+7A      | 545751
+
+CATEGORIES LOANSTATUS
+LoanStatus | rows  
+P I F      | 397721
+CANCLD     | 66746 
+EXEMPT     | 46688 
+CHGOFF     | 34554 
+COMMIT     | 42    
+
+CATEGORIES BUSINESSAGE
+BusinessAge                            | rows  
+Existing, 5 or more years              | 216519
+Startup, Loan Funds will Open Business | 81721 
+New, Less than 1 Year old              | 52801 
+Existing or more than 2 years old      | 51889 
+Unanswered                             | 47927 
+Less than 4 years old but at least 3   | 33448 
+Less than 3 years old but at least 2   | 28254 
+Less than 5 years old but at least 4   | 20918 
+Change of Ownership                    | 10387 
+                                       | 1861  
+New Business or 2 years or less        | 26    
+
+CATEGORIES BUSINESSTYPE
+BusinessType | rows  
+CORPORATION  | 476420
+INDIVIDUAL   | 59086 
+PARTNERSHIP  | 10213 
+             | 32    
+
+CATEGORIES FIXEDORVARIABLEINTERESTIND
+FixedorVariableInterestInd | rows  
+V                          | 430002
+F                          | 115749
+
+CATEGORIES REVOLVERSTATUS
+RevolverStatus | rows  
+N              | 377567
+Y              | 168184
+
+CATEGORIES SOLDSECMRKTIND
+SoldSecMrktInd | rows  
+               | 417762
+Y              | 127878
+N              | 111   
+
+QUALITY FLAGS
+check                                           | flagged_rows | flagged_pct          
+guarantee_above_gross_approval                  | 0            | 0.0                  
+nonpositive_gross_approval                      | 0            | 0.0                  
+negative_guaranteed_approval                    | 0            | 0.0                  
+negative_chargeoff_amount                       | 0            | 0.0                  
+nonpositive_term                                | 231          | 0.04232699527806637  
+negative_or_over_100_interest_rate              | 0            | 0.0                  
+zero_initial_rate_review                        | 8            | 0.0014658699663399608
+disbursement_before_approval_review             | 424          | 0.07769110821601793  
+ApprovalDate_after_snapshot                     | 0            | 0.0                  
+FirstDisbursementDate_after_snapshot            | 0            | 0.0                  
+PaidInFullDate_after_snapshot                   | 0            | 0.0                  
+ChargeOffDate_after_snapshot                    | 2            | 0.0003664674915849902
+PaidInFullDate_before_disbursement              | 5            | 0.0009161687289624756
+ChargeOffDate_before_disbursement               | 0            | 0.0                  
+chargeoff_status_without_chargeoff_date         | 10           | 0.0018323374579249513
+paid_status_without_paid_date                   | 0            | 0.0                  
+both_paid_and_chargeoff_dates_review            | 0            | 0.0                  
+chargeoff_status_without_positive_amount_review | 11           | 0.0020155712037174464
+
+YEARS APPROVALDATE
+calendar_year | rows 
+2009          | 12393
+2010          | 54185
+2011          | 44560
+2012          | 44820
+2013          | 46063
+2014          | 55342
+2015          | 64375
+2016          | 63235
+2017          | 64474
+2018          | 57331
+2019          | 38973
+
+WINDOW STATUS APPROVALDATE
+LoanStatus | rows
+
+YEARS FIRSTDISBURSEMENTDATE
+calendar_year | rows 
+2009          | 6452 
+2010          | 39673
+2011          | 42270
+2012          | 38126
+2013          | 40223
+2014          | 47791
+2015          | 54240
+2016          | 56356
+2017          | 58394
+2018          | 53533
+2019          | 38929
+2020          | 2132 
+2021          | 461  
+2022          | 76   
+2023          | 27   
+2024          | 10   
+2025          | 5    
+2026          | 2    
+
+WINDOW STATUS FIRSTDISBURSEMENTDATE
+LoanStatus | rows
+P I F      | 12  
+EXEMPT     | 9   
+CHGOFF     | 1   
+
+DATASET SUMMARY
+{
+  "source_file": "/Users/devin/Projects/SBA Lending Risk & Profitability Analysis/data/raw/20261122T211902673033Z/FOIA_7a_FY2010_FY2019_asof_260930.csv",
+  "size_bytes": 255300948,
+  "rows": 545751,
+  "columns": 42,
+  "missing_expected_columns": [],
+  "exact_duplicate_excess_rows": 1136,
+  "reporting_window_inclusive": [
+    "2023-10-01",
+    "2026-09-30"
+  ],
+  "window_rows_by_date_basis": {
+    "ApprovalDate": 0,
+    "FirstDisbursementDate": 22
+  },
+  "notes": [
+    "Raw files unchanged; no records dropped or imputed.",
+    "Missingness counts null, empty, and whitespace-only cells; other sentinels need review.",
+    "Flags require interpretation against the dictionary; they are not automatic exclusions.",
+    "Date-window counts include all statuses, not just eligible disbursed loans.",
+    "LocationID is not treated as a unique loan key."
+  ]
+}
+
+
+DATASET: FOIA_7a_FY2020_Present_asof_260930.csv
+
+SCHEMA
+column                     | source_read_type
+AsOfDate                   | String          
+Program                    | String          
+LocationID                 | String          
+BorrName                   | String          
+BorrStreet                 | String          
+BorrCity                   | String          
+BorrState                  | String          
+BorrZip                    | String          
+BankName                   | String          
+BankFDICNumber             | String          
+BankNCUANumber             | String          
+BankStreet                 | String          
+BankCity                   | String          
+BankState                  | String          
+BankZip                    | String          
+GrossApproval              | String          
+SBAGuaranteedApproval      | String          
+ApprovalDate               | String          
+ApprovalFY                 | String          
+FirstDisbursementDate      | String          
+ProcessingMethod           | String          
+InitialInterestRate        | String          
+FixedorVariableInterestInd | String          
+TermInMonths               | String          
+NaicsCode                  | String          
+NaicsDescription           | String          
+FranchiseCode              | String          
+FranchiseName              | String          
+ProjectCounty              | String          
+ProjectState               | String          
+SBADistrictOffice          | String          
+CongressionalDistrict      | String          
+BusinessType               | String          
+BusinessAge                | String          
+LoanStatus                 | String          
+PaidInFullDate             | String          
+ChargeOffDate              | String          
+GrossChargeOffAmount       | String          
+RevolverStatus             | String          
+JobsSupported              | String          
+CollateralInd              | String          
+SoldSecMrktInd             | String          
+
+MISSINGNESS
+column                     | missing_count | missing_pct           
+AsOfDate                   | 0             | 0.0                   
+Program                    | 0             | 0.0                   
+LocationID                 | 0             | 0.0                   
+BorrName                   | 0             | 0.0                   
+BorrStreet                 | 0             | 0.0                   
+BorrCity                   | 0             | 0.0                   
+BorrState                  | 0             | 0.0                   
+BorrZip                    | 0             | 0.0                   
+BankName                   | 0             | 0.0                   
+BankFDICNumber             | 42951         | 10.640812200850256    
+BankNCUANumber             | 391990        | 97.11280237040562     
+BankStreet                 | 0             | 0.0                   
+BankCity                   | 0             | 0.0                   
+BankState                  | 0             | 0.0                   
+BankZip                    | 0             | 0.0                   
+GrossApproval              | 0             | 0.0                   
+SBAGuaranteedApproval      | 0             | 0.0                   
+ApprovalDate               | 0             | 0.0                   
+ApprovalFY                 | 0             | 0.0                   
+FirstDisbursementDate      | 74423         | 18.437781807731564    
+ProcessingMethod           | 0             | 0.0                   
+InitialInterestRate        | 8             | 0.0019819444857349547 
+FixedorVariableInterestInd | 8             | 0.0019819444857349547 
+TermInMonths               | 0             | 0.0                   
+NaicsCode                  | 0             | 0.0                   
+NaicsDescription           | 1             | 0.00024774306071686933
+FranchiseCode              | 354926        | 87.93045356799557     
+FranchiseName              | 355101        | 87.97380860362102     
+ProjectCounty              | 0             | 0.0                   
+ProjectState               | 0             | 0.0                   
+SBADistrictOffice          | 0             | 0.0                   
+CongressionalDistrict      | 30            | 0.00743229182150608   
+BusinessType               | 45            | 0.01114843773225912   
+BusinessAge                | 192           | 0.04756666765763891   
+LoanStatus                 | 0             | 0.0                   
+PaidInFullDate             | 329043        | 81.51811992746084     
+ChargeOffDate              | 395453        | 97.97073658966812     
+GrossChargeOffAmount       | 0             | 0.0                   
+RevolverStatus             | 0             | 0.0                   
+JobsSupported              | 61            | 0.01511232670372903   
+CollateralInd              | 0             | 0.0                   
+SoldSecMrktInd             | 281994        | 69.86205666379284     
+
+PARSE AND RANGES
+column                | failures | minimum    | maximum   
+AsOfDate              | 0        | 2026-09-30 | 2026-09-30
+ApprovalDate          | 0        | 2019-10-01 | 2026-09-30
+FirstDisbursementDate | 0        | 1996-10-04 | 2027-04-05
+PaidInFullDate        | 0        | 2019-12-31 | 2026-08-31
+ChargeOffDate         | 0        | 2020-07-06 | 2026-10-01
+GrossApproval         | 0        | 1000.0     | 5000000.0 
+SBAGuaranteedApproval | 0        | 0.0        | 4500000.0 
+InitialInterestRate   | 0        | 0.0        | 16.5      
+TermInMonths          | 0        | 0.0        | 420.0     
+GrossChargeOffAmount  | 0        | 0.0        | 4632999.92
+JobsSupported         | 0        | 0.0        | 650.0     
+
+CATEGORIES PROGRAM
+Program | rows  
+7A      | 403644
+
+CATEGORIES LOANSTATUS
+LoanStatus | rows  
+EXEMPT     | 246422
+P I F      | 74600 
+CANCLD     | 52939 
+COMMIT     | 21481 
+CHGOFF     | 8202  
+
+CATEGORIES BUSINESSAGE
+BusinessAge                            | rows  
+Existing or more than 2 years old      | 224715
+New Business or 2 years or less        | 66205 
+Startup, Loan Funds will Open Business | 65291 
+Change of Ownership                    | 42968 
+Unanswered                             | 4273  
+                                       | 192   
+
+CATEGORIES BUSINESSTYPE
+BusinessType | rows  
+CORPORATION  | 379918
+INDIVIDUAL   | 19366 
+PARTNERSHIP  | 4315  
+             | 45    
+
+CATEGORIES FIXEDORVARIABLEINTERESTIND
+FixedorVariableInterestInd | rows  
+V                          | 341387
+F                          | 62249 
+                           | 8     
+
+CATEGORIES REVOLVERSTATUS
+RevolverStatus | rows  
+N              | 296990
+Y              | 106654
+
+CATEGORIES SOLDSECMRKTIND
+SoldSecMrktInd | rows  
+               | 281994
+Y              | 121650
+
+QUALITY FLAGS
+check                                           | flagged_rows | flagged_pct          
+guarantee_above_gross_approval                  | 0            | 0.0                  
+nonpositive_gross_approval                      | 0            | 0.0                  
+negative_guaranteed_approval                    | 0            | 0.0                  
+negative_chargeoff_amount                       | 0            | 0.0                  
+nonpositive_term                                | 18           | 0.004459375092903648 
+negative_or_over_100_interest_rate              | 0            | 0.0                  
+zero_initial_rate_review                        | 87           | 0.021553646282367632 
+disbursement_before_approval_review             | 44           | 0.010900694671542251 
+ApprovalDate_after_snapshot                     | 0            | 0.0                  
+FirstDisbursementDate_after_snapshot            | 5            | 0.0012387153035843467
+PaidInFullDate_after_snapshot                   | 0            | 0.0                  
+ChargeOffDate_after_snapshot                    | 18           | 0.004459375092903648 
+PaidInFullDate_before_disbursement              | 21           | 0.005202604275054256 
+ChargeOffDate_before_disbursement               | 0            | 0.0                  
+chargeoff_status_without_chargeoff_date         | 11           | 0.002725173667885563 
+paid_status_without_paid_date                   | 0            | 0.0                  
+both_paid_and_chargeoff_dates_review            | 0            | 0.0                  
+chargeoff_status_without_positive_amount_review | 12           | 0.002972916728602432 
+
+YEARS APPROVALDATE
+calendar_year | rows 
+2019          | 11791
+2020          | 39121
+2021          | 52142
+2022          | 51752
+2023          | 58928
+2024          | 75697
+2025          | 68435
+2026          | 45778
+
+WINDOW STATUS APPROVALDATE
+LoanStatus | rows  
+EXEMPT     | 144810
+CANCLD     | 29428 
+COMMIT     | 19463 
+P I F      | 9687  
+CHGOFF     | 1062  
+
+YEARS FIRSTDISBURSEMENTDATE
+calendar_year | rows 
+1996          | 1    
+2003          | 1    
+2004          | 1    
+2012          | 1    
+2013          | 1    
+2017          | 1    
+2018          | 2    
+2019          | 7599 
+2020          | 32993
+2021          | 46700
+2022          | 45227
+2023          | 50414
+2024          | 59954
+2025          | 55012
+2026          | 31313
+2027          | 1    
+
+WINDOW STATUS FIRSTDISBURSEMENTDATE
+LoanStatus | rows  
+EXEMPT     | 148574
+P I F      | 10306 
+CHGOFF     | 1166  
+
+DATASET SUMMARY
+{
+  "source_file": "/Users/devin/Projects/SBA Lending Risk & Profitability Analysis/data/raw/20261122T211902673033Z/FOIA_7a_FY2020_Present_asof_260930.csv",
+  "size_bytes": 188484797,
+  "rows": 403644,
+  "columns": 42,
+  "missing_expected_columns": [],
+  "exact_duplicate_excess_rows": 396,
+  "reporting_window_inclusive": [
+    "2023-10-01",
+    "2026-09-30"
+  ],
+  "window_rows_by_date_basis": {
+    "ApprovalDate": 204450,
+    "FirstDisbursementDate": 160046
+  },
+  "notes": [
+    "Raw files unchanged; no records dropped or imputed.",
+    "Missingness counts null, empty, and whitespace-only cells; other sentinels need review.",
+    "Flags require interpretation against the dictionary; they are not automatic exclusions.",
+    "Date-window counts include all statuses, not just eligible disbursed loans.",
+    "LocationID is not treated as a unique loan key."
+  ]
+}
+
+DICTIONARY SHEETS
+[
+  {
+    "sheet": "7(a) Data Dictionary",
+    "rows": 43,
+    "columns": 3
+  },
+  {
+    "sheet": "504 Data Dictionary",
+    "rows": 40,
+    "columns": 2
+  }
+]

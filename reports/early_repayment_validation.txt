@@ -1,0 +1,28 @@
+EARLY REPAYMENT INPUT CORRECTION
+2026-11-24T23:21:21.562005+00:00
+Rows: 10,584; columns: 45
+PASS: Row count unchanged
+PASS: Lookup keys remain unique
+PASS: Repayment categories reconcile to original monthly counts
+PASS: Valid count early-repayment rates
+PASS: Valid approval_weighted early-repayment rates
+
+FY | All repayments | Early proxy | Near maturity | After maturity | Unclassified term
+2021 | 7198 | 7084 | 77 | 37 | 0
+2022 | 5509 | 5432 | 40 | 37 | 0
+2023 | 5093 | 5029 | 45 | 19 | 0
+
+Existing 35 fields and all-repayment curves are retained.
+Ten audit and early-repayment fields are appended.
+Early proxy: PIF more than 30 days before proxy maturity.
+Proxy maturity: first disbursement plus reported term.
+The 30-day convention is not a contractual grace period.
+Unusable terms are unclassified, not assumed early.
+Monthly denominators and smoothing weights are unchanged.
+These denominators follow observed public-status exits; they do not establish contractual performing populations.
+Reported terms may reflect modifications.
+These remain descriptive proxies, not calibrated forecasts.
+Projected contractual maturity must be handled separately.
+Do not count near/after-maturity repayments as additional early repayments.
+Updated risk CSV only; sba_clean.csv unchanged.
+Rerunning the older export script restores V2 and removes these additional fields.

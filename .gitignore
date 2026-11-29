@@ -1,0 +1,20 @@
+.env
+# Credentials and local environments
+.env
+.env.*
+!.env.example
+.venv*/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Generated datasets and databases
+/data/
+*.duckdb
+*.duckdb.wal
+
+# Temporary Excel files
+~$*
+
+# Full workbook retained locally
+/excel/SBA_Lending_Model.xlsx

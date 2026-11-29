@@ -1,0 +1,423 @@
+SBA CLEANING VALIDATION
+
+Generated UTC: 2026-11-22T23:14:01.707019+00:00
+
+DuckDB version: 2.0.1
+
+Reporting window, inclusive: 2023-10-01 through 2026-09-30
+
+SQL SHA256: edc308eff6e97e2dd8e08bb469019d3b41c3efde0344a4dc54a77a189b746d70
+
+CSV scope: recent approval OR recent first disbursement. Each source record is exported once.
+
+Cancelled and undisbursed records remain available for approval reporting. Apply the relevant eligibility flags.
+
+All source records remain in the database. No records are automatically deduplicated.
+
+No missing dates, rates or amounts are imputed.
+
+Blank CSV cells represent NULL, not zero. Import identifiers and NAICS codes as Text in Excel.
+
+Interest rates are percentage points: 10 means 10%, not 1000%.
+
+EXEMPT does not establish that a loan is performing. LocationID identifies the lender.
+
+Source record IDs are provenance references, not unique SBA loan identifiers.
+
+Financial eligibility identifies usable inputs for a hypothetical model, not verified bank cash flows.
+
+Terms over 360 months are held out of the baseline financial model for review.
+
+Long disbursement gaps are flagged but not automatically excluded.
+
+Original borrower-age labels are preserved. Historical category boundaries differ.
+
+NAICS sector prefixes are not a historical classification concordance.
+
+Secondary-market blanks remain unknown. Approval exposure is not realized bank loss.
+
+View populations and quality flags overlap. Do not sum their counts as separate populations.
+
+Events after the snapshot are excluded from credit timing. No earlier event date is inferred.
+
+Historical term and pricing fields may reflect updates; availability at underwriting has not been established.
+
+Source: FOIA_7a_FY2010_FY2019_asof_260930.csv
+Records: 545,751
+SHA256: 39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2
+Download manifest verified: True
+
+Source: FOIA_7a_FY2020_Present_asof_260930.csv
+Records: 403,644
+SHA256: b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6
+Download manifest verified: True
+
+PASS: All source records retained in database
+
+PASS: Gross approval total preserved in database
+
+PASS: Provenance IDs unique
+
+PASS: No inspected date/numeric conversion failures
+
+PASS: Snapshots match the reporting cutoff
+
+PASS: Credit timing excludes invalid event dates
+
+PASS: Financial inputs exclude invalid terms/rates and revolvers
+
+PASS: CSV fits one Excel worksheet including header
+
+Population reconciliation: overlapping views; do not add
+
+population | rows | approval_dollars
+
+all database records | 949395 | 419098556961.00
+
+recent CSV union | 208970 | 103627756018.00
+
+outside recent CSV | 740425 | 315470800943.00
+
+approval window all statuses | 204450 | 100838333018.00
+
+disbursement window all statuses | 160068 | 82095093018.00
+
+eligible recent approvals | 204450 | 100838333018.00
+
+eligible recent funded | 160047 | 82078735718.00
+
+eligible historical credit timing | 807381 | 358970568161.00
+
+eligible recent financial inputs | 119895 | 76857912618.00
+
+Recent CSV by status and eligibility
+
+loan_status | rows | eligible_funded | eligible_timing | eligible_financial
+
+CANCLD | 29428 | 0 | 0 | 0
+
+CHGOFF | 1167 | 1167 | 1160 | 594
+
+COMMIT | 19463 | 0 | 0 | 0
+
+EXEMPT | 148594 | 148562 | 148562 | 112226
+
+PIF | 10318 | 10318 | 10303 | 7075
+
+Quality flag: flag_unknown_status
+
+scope | flagged_rows | approval_dollars
+
+all records | 0 | 0.00
+
+recent CSV | 0 | 0.00
+
+Quality flag: flag_missing_disbursement
+
+scope | flagged_rows | approval_dollars
+
+all records | 141474 | 59976946100.00
+
+recent CSV | 48891 | 21528860500.00
+
+Quality flag: flag_disbursement_before_approval
+
+scope | flagged_rows | approval_dollars
+
+all records | 468 | 133918200.00
+
+recent CSV | 27 | 19089800.00
+
+Quality flag: flag_disbursement_after_snapshot
+
+scope | flagged_rows | approval_dollars
+
+all records | 5 | 1070000.00
+
+recent CSV | 5 | 1070000.00
+
+Quality flag: flag_chargeoff_after_snapshot
+
+scope | flagged_rows | approval_dollars
+
+all records | 20 | 4052500.00
+
+recent CSV | 5 | 205000.00
+
+Quality flag: flag_paid_after_snapshot
+
+scope | flagged_rows | approval_dollars
+
+all records | 0 | 0.00
+
+recent CSV | 0 | 0.00
+
+Quality flag: flag_paid_before_disbursement
+
+scope | flagged_rows | approval_dollars
+
+all records | 26 | 4434200.00
+
+recent CSV | 15 | 1684000.00
+
+Quality flag: flag_chargeoff_before_disbursement
+
+scope | flagged_rows | approval_dollars
+
+all records | 0 | 0.00
+
+recent CSV | 0 | 0.00
+
+Quality flag: flag_chargeoff_without_date
+
+scope | flagged_rows | approval_dollars
+
+all records | 21 | 7567800.00
+
+recent CSV | 2 | 80000.00
+
+Quality flag: flag_paid_without_date
+
+scope | flagged_rows | approval_dollars
+
+all records | 0 | 0.00
+
+recent CSV | 0 | 0.00
+
+Quality flag: flag_chargeoff_without_positive_amount
+
+scope | flagged_rows | approval_dollars
+
+all records | 23 | 9147800.00
+
+recent CSV | 2 | 80000.00
+
+Quality flag: flag_invalid_term
+
+scope | flagged_rows | approval_dollars
+
+all records | 249 | 34065100.00
+
+recent CSV | 3 | 3192000.00
+
+Quality flag: flag_term_over_360_review
+
+scope | flagged_rows | approval_dollars
+
+all records | 14 | 18729700.00
+
+recent CSV | 0 | 0.00
+
+Quality flag: flag_invalid_rate
+
+scope | flagged_rows | approval_dollars
+
+all records | 103 | 47334300.00
+
+recent CSV | 9 | 8434000.00
+
+Quality flag: flag_invalid_approval_amounts
+
+scope | flagged_rows | approval_dollars
+
+all records | 0 | 0.00
+
+recent CSV | 0 | 0.00
+
+Quality flag: flag_negative_chargeoff_amount
+
+scope | flagged_rows | approval_dollars
+
+all records | 0 | 0.00
+
+recent CSV | 0 | 0.00
+
+Quality flag: flag_long_disbursement_gap
+
+scope | flagged_rows | approval_dollars
+
+all records | 2258 | 270482800.00
+
+recent CSV | 113 | 30456100.00
+
+Quality flag: flag_both_event_dates
+
+scope | flagged_rows | approval_dollars
+
+all records | 0 | 0.00
+
+recent CSV | 0 | 0.00
+
+Quality flag: flag_identical_public_record
+
+scope | flagged_rows | approval_dollars
+
+all records | 2718 | 1295750700.00
+
+recent CSV | 213 | 45837600.00
+
+Cumulative financial-input waterfall: retained records / approval dollars; removed at each step
+
+recent disbursements: 160068 / 82095093018.00; removed this step: None / None
+
+valid funded dates and approval amounts: 160047 / 82078735718.00; removed this step: 21 / 16357300.00
+
+nonrevolving term loans: 119910 / 76863163618.00; removed this step: 40137 / 5215572100.00
+
+usable pricing: 119905 / 76859739618.00; removed this step: 5 / 3424000.00
+
+usable term: 119903 / 76858549618.00; removed this step: 2 / 1190000.00
+
+usable outcome and loss inputs: 119895 / 76857912618.00; removed this step: 8 / 637000.00
+
+PASS: CSV record count matches export view
+
+PASS: CSV approval dollars reconcile
+
+PASS: CSV provenance IDs remain unique
+
+PASS: Every CSV field and record matches the database
+
+CSV schema: cleaning rules are in sql/clean_sba.sql
+
+column_name | column_type | null | key | default | extra
+
+source_file | VARCHAR | YES | NULL | NULL | NULL
+
+source_row_number | BIGINT | YES | NULL | NULL | NULL
+
+source_record_hash | VARCHAR | YES | NULL | NULL | NULL
+
+identical_record_count | BIGINT | YES | NULL | NULL | NULL
+
+snapshot_date | DATE | YES | NULL | NULL | NULL
+
+approval_date | DATE | YES | NULL | NULL | NULL
+
+approval_fiscal_year | INTEGER | YES | NULL | NULL | NULL
+
+first_disbursement_date | DATE | YES | NULL | NULL | NULL
+
+term_months | DECIMAL(10,2) | YES | NULL | NULL | NULL
+
+gross_approval | DECIMAL(20,2) | YES | NULL | NULL | NULL
+
+guaranteed_approval | DECIMAL(20,2) | YES | NULL | NULL | NULL
+
+gross_chargeoff_amount | DECIMAL(20,2) | YES | NULL | NULL | NULL
+
+initial_interest_rate_pct | DECIMAL(10,4) | YES | NULL | NULL | NULL
+
+rate_type | VARCHAR | YES | NULL | NULL | NULL
+
+loan_status | VARCHAR | YES | NULL | NULL | NULL
+
+paid_in_full_date | DATE | YES | NULL | NULL | NULL
+
+chargeoff_date | DATE | YES | NULL | NULL | NULL
+
+naics_code | VARCHAR | YES | NULL | NULL | NULL
+
+naics_description | VARCHAR | YES | NULL | NULL | NULL
+
+business_age_original | VARCHAR | YES | NULL | NULL | NULL
+
+business_type | VARCHAR | YES | NULL | NULL | NULL
+
+project_state | VARCHAR | YES | NULL | NULL | NULL
+
+lender_location_id | VARCHAR | YES | NULL | NULL | NULL
+
+bank_name | VARCHAR | YES | NULL | NULL | NULL
+
+bank_fdic_number | VARCHAR | YES | NULL | NULL | NULL
+
+bank_ncua_number | VARCHAR | YES | NULL | NULL | NULL
+
+revolver_indicator | VARCHAR | YES | NULL | NULL | NULL
+
+secondary_market_sale_indicator | VARCHAR | YES | NULL | NULL | NULL
+
+parse_failure_count | INTEGER | YES | NULL | NULL | NULL
+
+window_start | DATE | YES | NULL | NULL | NULL
+
+window_end | DATE | YES | NULL | NULL | NULL
+
+created_utc | VARCHAR | YES | NULL | NULL | NULL
+
+sql_sha256 | VARCHAR | YES | NULL | NULL | NULL
+
+source_record_id | VARCHAR | YES | NULL | NULL | NULL
+
+naics_sector_code | VARCHAR | YES | NULL | NULL | NULL
+
+business_stage | VARCHAR | YES | NULL | NULL | NULL
+
+guarantee_share | DOUBLE | YES | NULL | NULL | NULL
+
+initial_unguaranteed_approval_exposure | DECIMAL(21,2) | YES | NULL | NULL | NULL
+
+approved_in_window | BOOLEAN | YES | NULL | NULL | NULL
+
+disbursed_in_window | BOOLEAN | YES | NULL | NULL | NULL
+
+funded_status | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_unknown_status | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_missing_disbursement | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_disbursement_before_approval | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_disbursement_after_snapshot | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_chargeoff_after_snapshot | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_paid_after_snapshot | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_paid_before_disbursement | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_chargeoff_before_disbursement | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_chargeoff_without_date | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_paid_without_date | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_chargeoff_without_positive_amount | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_invalid_term | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_term_over_360_review | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_invalid_rate | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_invalid_approval_amounts | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_negative_chargeoff_amount | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_long_disbursement_gap | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_both_event_dates | BOOLEAN | YES | NULL | NULL | NULL
+
+flag_identical_public_record | BOOLEAN | YES | NULL | NULL | NULL
+
+valid_naics_format | BOOLEAN | YES | NULL | NULL | NULL
+
+approval_reporting_eligible | BOOLEAN | YES | NULL | NULL | NULL
+
+funded_analysis_eligible | BOOLEAN | YES | NULL | NULL | NULL
+
+credit_timing_eligible | BOOLEAN | YES | NULL | NULL | NULL
+
+financial_input_eligible | BOOLEAN | YES | NULL | NULL | NULL
+
+chargeoff_observed_by_snapshot | BOOLEAN | YES | NULL | NULL | NULL
+
+repayment_observed_by_snapshot | BOOLEAN | YES | NULL | NULL | NULL
+
+CSV records: 208,970
+CSV columns: 67
+CSV SHA256: aff0e2b2806d677d64b86b6ee3ff490e5599653f0b11e30c2c27c7f870b5b2bd
+
+All checks passed. No estimated income, PD, guarantee recoveries or bank profits were created.

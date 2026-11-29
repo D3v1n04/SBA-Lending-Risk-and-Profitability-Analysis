@@ -1,0 +1,1607 @@
+SBA DIAGNOSTICS BEFORE SQL CLEANING
+
+Generated UTC: 2026-11-22T22:44:25.072204+00:00
+
+Reporting window (inclusive): 2023-10-01 through 2026-09-30
+
+Main question: How should a hypothetical lender allocate a fixed new-lending budget to improve modeled three-year after-tax NPV?
+
+Supporting questions: origination mix; charge-off/repayment timing; segment risk; pricing versus risk; lender benchmarking; modeled profitability; constrained allocation scenarios.
+
+READ THIS FIRST: All records are preserved. Flags are diagnostic, not automatic exclusions. Counts overlap across flags and date scopes. EXEMPT is not a performing-loan label. LocationID is a lender ID. No unique loan identifier is assumed. Exact duplicate public rows may represent distinct loans.
+
+All source columns are initially read as strings. Blank cells are treated as missing in temporary expressions only. Unknown/Unanswered are reported separately. Report tables are complete unless explicitly labeled as samples.
+
+DATASET: FOIA_7a_FY2010_FY2019_asof_260930.csv
+
+Source: /Users/devin/Projects/SBA Lending Risk & Profitability Analysis/data/raw/20261122T211902673033Z/FOIA_7a_FY2010_FY2019_asof_260930.csv
+
+Exact duplicate source rows (not removed)
+
+shape: (1, 3)
+┌────────┬─────────────────────┬───────────────────────┐
+│ rows   ┆ distinct_exact_rows ┆ duplicate_excess_rows │
+│ ---    ┆ ---                 ┆ ---                   │
+│ u32    ┆ u32                 ┆ u32                   │
+╞════════╪═════════════════════╪═══════════════════════╡
+│ 545751 ┆ 544615              ┆ 1136                  │
+└────────┴─────────────────────┴───────────────────────┘
+
+Conversion failures (not silently treated as valid missing data)
+
+shape: (10, 2)
+┌───────────────────────┬────────────────┐
+│ field                 ┆ parse_failures │
+│ ---                   ┆ ---            │
+│ str                   ┆ u32            │
+╞═══════════════════════╪════════════════╡
+│ AsOfDate              ┆ 0              │
+│ ApprovalDate          ┆ 0              │
+│ FirstDisbursementDate ┆ 0              │
+│ ChargeOffDate         ┆ 0              │
+│ PaidInFullDate        ┆ 0              │
+│ GrossApproval         ┆ 0              │
+│ SBAGuaranteedApproval ┆ 0              │
+│ InitialInterestRate   ┆ 0              │
+│ TermInMonths          ┆ 0              │
+│ GrossChargeOffAmount  ┆ 0              │
+└───────────────────────┴────────────────┘
+
+All source rows: 545,751 rows
+
+All source rows — status counts
+
+shape: (5, 2)
+┌────────┬────────┐
+│ status ┆ rows   │
+│ ---    ┆ ---    │
+│ str    ┆ u32    │
+╞════════╪════════╡
+│ CANCLD ┆ 66746  │
+│ CHGOFF ┆ 34554  │
+│ COMMIT ┆ 42     │
+│ EXEMPT ┆ 46688  │
+│ PIF    ┆ 397721 │
+└────────┴────────┘
+
+All source rows — missing_disbursement
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 66746  ┆ 66746        ┆ 100.0       │
+│ CHGOFF ┆ 34554  ┆ 10           ┆ 0.02894     │
+│ COMMIT ┆ 42     ┆ 42           ┆ 100.0       │
+│ EXEMPT ┆ 46688  ┆ 1            ┆ 0.002142    │
+│ PIF    ┆ 397721 ┆ 252          ┆ 0.063361    │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — zero_rate
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 66746  ┆ 1            ┆ 0.001498    │
+│ CHGOFF ┆ 34554  ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 42     ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 46688  ┆ 2            ┆ 0.004284    │
+│ PIF    ┆ 397721 ┆ 5            ┆ 0.001257    │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — missing_rate
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 66746  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 34554  ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 42     ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 46688  ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 397721 ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — invalid_term
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 66746  ┆ 1            ┆ 0.001498    │
+│ CHGOFF ┆ 34554  ┆ 164          ┆ 0.474619    │
+│ COMMIT ┆ 42     ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 46688  ┆ 7            ┆ 0.014993    │
+│ PIF    ┆ 397721 ┆ 59           ┆ 0.014835    │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — disbursed_before_approval
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 66746  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 34554  ┆ 41           ┆ 0.118655    │
+│ COMMIT ┆ 42     ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 46688  ┆ 6            ┆ 0.012851    │
+│ PIF    ┆ 397721 ┆ 377          ┆ 0.09479     │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — disbursed_after_snapshot
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 66746  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 34554  ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 42     ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 46688  ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 397721 ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — chargeoff_after_snapshot
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 66746  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 34554  ┆ 2            ┆ 0.005788    │
+│ COMMIT ┆ 42     ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 46688  ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 397721 ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — paid_before_disbursement
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 66746  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 34554  ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 42     ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 46688  ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 397721 ┆ 5            ┆ 0.001257    │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — chargeoff_before_disbursement
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 66746  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 34554  ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 42     ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 46688  ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 397721 ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — chargeoff_without_date
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 66746  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 34554  ┆ 10           ┆ 0.02894     │
+│ COMMIT ┆ 42     ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 46688  ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 397721 ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — chargeoff_without_positive_amount
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 66746  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 34554  ┆ 11           ┆ 0.031834    │
+│ COMMIT ┆ 42     ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 46688  ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 397721 ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — disbursement_over_3_years_after_approval
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 66746  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 34554  ┆ 65           ┆ 0.188111    │
+│ COMMIT ┆ 42     ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 46688  ┆ 66           ┆ 0.141364    │
+│ PIF    ┆ 397721 ┆ 2019         ┆ 0.507642    │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — product and secondary-market mix
+
+shape: (5, 3)
+┌────────────────┬────────────────┬────────┐
+│ RevolverStatus ┆ SoldSecMrktInd ┆ rows   │
+│ ---            ┆ ---            ┆ ---    │
+│ str            ┆ str            ┆ u32    │
+╞════════════════╪════════════════╪════════╡
+│ N              ┆ null           ┆ 249599 │
+│ Y              ┆ null           ┆ 168163 │
+│ N              ┆ Y              ┆ 127857 │
+│ N              ┆ N              ┆ 111    │
+│ Y              ┆ Y              ┆ 21     │
+└────────────────┴────────────────┴────────┘
+
+Approval-window rows (all statuses): 0 rows
+
+Approval-window rows (all statuses) — status counts
+
+shape: (0, 2)
+┌────────┬──────┐
+│ status ┆ rows │
+│ ---    ┆ ---  │
+│ str    ┆ u32  │
+╞════════╪══════╡
+└────────┴──────┘
+
+Approval-window rows (all statuses) — missing_disbursement
+
+shape: (0, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+└────────┴──────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — zero_rate
+
+shape: (0, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+└────────┴──────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — missing_rate
+
+shape: (0, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+└────────┴──────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — invalid_term
+
+shape: (0, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+└────────┴──────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — disbursed_before_approval
+
+shape: (0, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+└────────┴──────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — disbursed_after_snapshot
+
+shape: (0, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+└────────┴──────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — chargeoff_after_snapshot
+
+shape: (0, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+└────────┴──────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — paid_before_disbursement
+
+shape: (0, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+└────────┴──────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — chargeoff_before_disbursement
+
+shape: (0, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+└────────┴──────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — chargeoff_without_date
+
+shape: (0, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+└────────┴──────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — chargeoff_without_positive_amount
+
+shape: (0, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+└────────┴──────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — disbursement_over_3_years_after_approval
+
+shape: (0, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+└────────┴──────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — product and secondary-market mix
+
+shape: (0, 3)
+┌────────────────┬────────────────┬──────┐
+│ RevolverStatus ┆ SoldSecMrktInd ┆ rows │
+│ ---            ┆ ---            ┆ ---  │
+│ str            ┆ str            ┆ u32  │
+╞════════════════╪════════════════╪══════╡
+└────────────────┴────────────────┴──────┘
+
+Disbursement-window rows (all statuses): 22 rows
+
+Disbursement-window rows (all statuses) — status counts
+
+shape: (3, 2)
+┌────────┬──────┐
+│ status ┆ rows │
+│ ---    ┆ ---  │
+│ str    ┆ u32  │
+╞════════╪══════╡
+│ CHGOFF ┆ 1    │
+│ EXEMPT ┆ 9    │
+│ PIF    ┆ 12   │
+└────────┴──────┘
+
+Disbursement-window rows (all statuses) — missing_disbursement
+
+shape: (3, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1    ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 9    ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 12   ┆ 0            ┆ 0.0         │
+└────────┴──────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — zero_rate
+
+shape: (3, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1    ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 9    ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 12   ┆ 0            ┆ 0.0         │
+└────────┴──────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — missing_rate
+
+shape: (3, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1    ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 9    ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 12   ┆ 0            ┆ 0.0         │
+└────────┴──────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — invalid_term
+
+shape: (3, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1    ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 9    ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 12   ┆ 0            ┆ 0.0         │
+└────────┴──────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — disbursed_before_approval
+
+shape: (3, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1    ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 9    ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 12   ┆ 0            ┆ 0.0         │
+└────────┴──────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — disbursed_after_snapshot
+
+shape: (3, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1    ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 9    ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 12   ┆ 0            ┆ 0.0         │
+└────────┴──────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — chargeoff_after_snapshot
+
+shape: (3, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1    ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 9    ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 12   ┆ 0            ┆ 0.0         │
+└────────┴──────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — paid_before_disbursement
+
+shape: (3, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1    ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 9    ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 12   ┆ 0            ┆ 0.0         │
+└────────┴──────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — chargeoff_before_disbursement
+
+shape: (3, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1    ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 9    ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 12   ┆ 0            ┆ 0.0         │
+└────────┴──────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — chargeoff_without_date
+
+shape: (3, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1    ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 9    ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 12   ┆ 0            ┆ 0.0         │
+└────────┴──────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — chargeoff_without_positive_amount
+
+shape: (3, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1    ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 9    ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 12   ┆ 0            ┆ 0.0         │
+└────────┴──────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — disbursement_over_3_years_after_approval
+
+shape: (3, 4)
+┌────────┬──────┬──────────────┬─────────────┐
+│ status ┆ rows ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---  ┆ ---          ┆ ---         │
+│ str    ┆ u32  ┆ u32          ┆ f64         │
+╞════════╪══════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1    ┆ 1            ┆ 100.0       │
+│ EXEMPT ┆ 9    ┆ 9            ┆ 100.0       │
+│ PIF    ┆ 12   ┆ 12           ┆ 100.0       │
+└────────┴──────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — product and secondary-market mix
+
+shape: (3, 3)
+┌────────────────┬────────────────┬──────┐
+│ RevolverStatus ┆ SoldSecMrktInd ┆ rows │
+│ ---            ┆ ---            ┆ ---  │
+│ str            ┆ str            ┆ u32  │
+╞════════════════╪════════════════╪══════╡
+│ Y              ┆ null           ┆ 12   │
+│ N              ┆ null           ┆ 9    │
+│ N              ┆ Y              ┆ 1    │
+└────────────────┴────────────────┴──────┘
+
+Field coverage by approval calendar year — counts
+
+shape: (11, 7)
+┌────────────────────────┬───────┬──────────────┬───────────┬──────────────────────┬─────────────────────────┬────────────────────────┐
+│ approval_calendar_year ┆ rows  ┆ missing_rate ┆ zero_rate ┆ missing_business_age ┆ unanswered_business_age ┆ missing_sale_indicator │
+│ ---                    ┆ ---   ┆ ---          ┆ ---       ┆ ---                  ┆ ---                     ┆ ---                    │
+│ i32                    ┆ u32   ┆ u32          ┆ u32       ┆ u32                  ┆ u32                     ┆ u32                    │
+╞════════════════════════╪═══════╪══════════════╪═══════════╪══════════════════════╪═════════════════════════╪════════════════════════╡
+│ 2009                   ┆ 12393 ┆ 0            ┆ 0         ┆ 5                    ┆ 1152                    ┆ 9130                   │
+│ 2010                   ┆ 54185 ┆ 0            ┆ 0         ┆ 25                   ┆ 4610                    ┆ 42105                  │
+│ 2011                   ┆ 44560 ┆ 0            ┆ 0         ┆ 14                   ┆ 3575                    ┆ 37196                  │
+│ 2012                   ┆ 44820 ┆ 0            ┆ 0         ┆ 26                   ┆ 2638                    ┆ 36544                  │
+│ 2013                   ┆ 46063 ┆ 0            ┆ 0         ┆ 45                   ┆ 2611                    ┆ 36662                  │
+│ 2014                   ┆ 55342 ┆ 0            ┆ 0         ┆ 137                  ┆ 3377                    ┆ 44282                  │
+│ 2015                   ┆ 64375 ┆ 0            ┆ 0         ┆ 169                  ┆ 4141                    ┆ 50364                  │
+│ 2016                   ┆ 63235 ┆ 0            ┆ 2         ┆ 189                  ┆ 4466                    ┆ 47532                  │
+│ 2017                   ┆ 64474 ┆ 0            ┆ 3         ┆ 239                  ┆ 4405                    ┆ 46715                  │
+│ 2018                   ┆ 57331 ┆ 0            ┆ 2         ┆ 604                  ┆ 10009                   ┆ 39724                  │
+│ 2019                   ┆ 38973 ┆ 0            ┆ 1         ┆ 408                  ┆ 6943                    ┆ 27508                  │
+└────────────────────────┴───────┴──────────────┴───────────┴──────────────────────┴─────────────────────────┴────────────────────────┘
+
+Business-age labels by approval calendar year — examine historical definition changes
+
+shape: (99, 3)
+┌────────────────────────┬────────────────────────────────────────┬───────┐
+│ approval_calendar_year ┆ BusinessAge                            ┆ rows  │
+│ ---                    ┆ ---                                    ┆ ---   │
+│ i32                    ┆ str                                    ┆ u32   │
+╞════════════════════════╪════════════════════════════════════════╪═══════╡
+│ 2009                   ┆ null                                   ┆ 5     │
+│ 2009                   ┆ Existing or more than 2 years old      ┆ 1     │
+│ 2009                   ┆ Existing, 5 or more years              ┆ 5227  │
+│ 2009                   ┆ Less than 3 years old but at least 2   ┆ 695   │
+│ 2009                   ┆ Less than 4 years old but at least 3   ┆ 2088  │
+│ 2009                   ┆ Less than 5 years old but at least 4   ┆ 574   │
+│ 2009                   ┆ New, Less than 1 Year old              ┆ 1171  │
+│ 2009                   ┆ Startup, Loan Funds will Open Business ┆ 1480  │
+│ 2009                   ┆ Unanswered                             ┆ 1152  │
+│ 2010                   ┆ null                                   ┆ 25    │
+│ 2010                   ┆ Existing or more than 2 years old      ┆ 2     │
+│ 2010                   ┆ Existing, 5 or more years              ┆ 24044 │
+│ 2010                   ┆ Less than 3 years old but at least 2   ┆ 3333  │
+│ 2010                   ┆ Less than 4 years old but at least 3   ┆ 8421  │
+│ 2010                   ┆ Less than 5 years old but at least 4   ┆ 2404  │
+│ 2010                   ┆ New, Less than 1 Year old              ┆ 4753  │
+│ 2010                   ┆ Startup, Loan Funds will Open Business ┆ 6593  │
+│ 2010                   ┆ Unanswered                             ┆ 4610  │
+│ 2011                   ┆ null                                   ┆ 14    │
+│ 2011                   ┆ Existing or more than 2 years old      ┆ 3     │
+│ 2011                   ┆ Existing, 5 or more years              ┆ 21263 │
+│ 2011                   ┆ Less than 3 years old but at least 2   ┆ 2573  │
+│ 2011                   ┆ Less than 4 years old but at least 3   ┆ 5404  │
+│ 2011                   ┆ Less than 5 years old but at least 4   ┆ 2011  │
+│ 2011                   ┆ New, Less than 1 Year old              ┆ 3977  │
+│ 2011                   ┆ Startup, Loan Funds will Open Business ┆ 5740  │
+│ 2011                   ┆ Unanswered                             ┆ 3575  │
+│ 2012                   ┆ null                                   ┆ 26    │
+│ 2012                   ┆ Existing or more than 2 years old      ┆ 1     │
+│ 2012                   ┆ Existing, 5 or more years              ┆ 23937 │
+│ 2012                   ┆ Less than 3 years old but at least 2   ┆ 2648  │
+│ 2012                   ┆ Less than 4 years old but at least 3   ┆ 2172  │
+│ 2012                   ┆ Less than 5 years old but at least 4   ┆ 2129  │
+│ 2012                   ┆ New, Less than 1 Year old              ┆ 4734  │
+│ 2012                   ┆ Startup, Loan Funds will Open Business ┆ 6535  │
+│ 2012                   ┆ Unanswered                             ┆ 2638  │
+│ 2013                   ┆ null                                   ┆ 45    │
+│ 2013                   ┆ Existing or more than 2 years old      ┆ 3     │
+│ 2013                   ┆ Existing, 5 or more years              ┆ 24591 │
+│ 2013                   ┆ Less than 3 years old but at least 2   ┆ 2731  │
+│ 2013                   ┆ Less than 4 years old but at least 3   ┆ 2249  │
+│ 2013                   ┆ Less than 5 years old but at least 4   ┆ 2040  │
+│ 2013                   ┆ New, Less than 1 Year old              ┆ 4887  │
+│ 2013                   ┆ Startup, Loan Funds will Open Business ┆ 6906  │
+│ 2013                   ┆ Unanswered                             ┆ 2611  │
+│ 2014                   ┆ null                                   ┆ 137   │
+│ 2014                   ┆ Existing or more than 2 years old      ┆ 7     │
+│ 2014                   ┆ Existing, 5 or more years              ┆ 28825 │
+│ 2014                   ┆ Less than 3 years old but at least 2   ┆ 3424  │
+│ 2014                   ┆ Less than 4 years old but at least 3   ┆ 2901  │
+│ 2014                   ┆ Less than 5 years old but at least 4   ┆ 2549  │
+│ 2014                   ┆ New, Less than 1 Year old              ┆ 5783  │
+│ 2014                   ┆ Startup, Loan Funds will Open Business ┆ 8339  │
+│ 2014                   ┆ Unanswered                             ┆ 3377  │
+│ 2015                   ┆ null                                   ┆ 169   │
+│ 2015                   ┆ Existing or more than 2 years old      ┆ 4     │
+│ 2015                   ┆ Existing, 5 or more years              ┆ 30483 │
+│ 2015                   ┆ Less than 3 years old but at least 2   ┆ 4119  │
+│ 2015                   ┆ Less than 4 years old but at least 3   ┆ 3221  │
+│ 2015                   ┆ Less than 5 years old but at least 4   ┆ 3165  │
+│ 2015                   ┆ New, Less than 1 Year old              ┆ 8966  │
+│ 2015                   ┆ Startup, Loan Funds will Open Business ┆ 10107 │
+│ 2015                   ┆ Unanswered                             ┆ 4141  │
+│ 2016                   ┆ null                                   ┆ 189   │
+│ 2016                   ┆ Existing or more than 2 years old      ┆ 6     │
+│ 2016                   ┆ Existing, 5 or more years              ┆ 28803 │
+│ 2016                   ┆ Less than 3 years old but at least 2   ┆ 4141  │
+│ 2016                   ┆ Less than 4 years old but at least 3   ┆ 3302  │
+│ 2016                   ┆ Less than 5 years old but at least 4   ┆ 2914  │
+│ 2016                   ┆ New, Less than 1 Year old              ┆ 9600  │
+│ 2016                   ┆ Startup, Loan Funds will Open Business ┆ 9814  │
+│ 2016                   ┆ Unanswered                             ┆ 4466  │
+│ 2017                   ┆ null                                   ┆ 239   │
+│ 2017                   ┆ Change of Ownership                    ┆ 6     │
+│ 2017                   ┆ Existing or more than 2 years old      ┆ 17    │
+│ 2017                   ┆ Existing, 5 or more years              ┆ 29250 │
+│ 2017                   ┆ Less than 3 years old but at least 2   ┆ 4578  │
+│ 2017                   ┆ Less than 4 years old but at least 3   ┆ 3682  │
+│ 2017                   ┆ Less than 5 years old but at least 4   ┆ 3121  │
+│ 2017                   ┆ New, Less than 1 Year old              ┆ 8921  │
+│ 2017                   ┆ Startup, Loan Funds will Open Business ┆ 10255 │
+│ 2017                   ┆ Unanswered                             ┆ 4405  │
+│ 2018                   ┆ null                                   ┆ 604   │
+│ 2018                   ┆ Change of Ownership                    ┆ 5901  │
+│ 2018                   ┆ Existing or more than 2 years old      ┆ 31138 │
+│ 2018                   ┆ Existing, 5 or more years              ┆ 96    │
+│ 2018                   ┆ Less than 3 years old but at least 2   ┆ 12    │
+│ 2018                   ┆ Less than 4 years old but at least 3   ┆ 8     │
+│ 2018                   ┆ Less than 5 years old but at least 4   ┆ 11    │
+│ 2018                   ┆ New Business or 2 years or less        ┆ 14    │
+│ 2018                   ┆ New, Less than 1 Year old              ┆ 9     │
+│ 2018                   ┆ Startup, Loan Funds will Open Business ┆ 9529  │
+│ 2018                   ┆ Unanswered                             ┆ 10009 │
+│ 2019                   ┆ null                                   ┆ 408   │
+│ 2019                   ┆ Change of Ownership                    ┆ 4480  │
+│ 2019                   ┆ Existing or more than 2 years old      ┆ 20707 │
+│ 2019                   ┆ New Business or 2 years or less        ┆ 12    │
+│ 2019                   ┆ Startup, Loan Funds will Open Business ┆ 6423  │
+│ 2019                   ┆ Unanswered                             ┆ 6943  │
+└────────────────────────┴────────────────────────────────────────┴───────┘
+
+Sample: disbursed_before_approval — first 10 of 424; source_row_index is zero-based and is not a loan ID
+
+shape: (10, 12)
+┌──────────────────┬────────┬──────────────┬───────────────────────┬────────────┬───────────────┬────────────────┬───────────────┬─────────────────────┬──────────────┬────────────────────┬─────────────────────┐
+│ source_row_index ┆ status ┆ ApprovalDate ┆ FirstDisbursementDate ┆ AsOfDate   ┆ ChargeOffDate ┆ PaidInFullDate ┆ GrossApproval ┆ InitialInterestRate ┆ TermInMonths ┆ approved_in_window ┆ disbursed_in_window │
+│ ---              ┆ ---    ┆ ---          ┆ ---                   ┆ ---        ┆ ---           ┆ ---            ┆ ---           ┆ ---                 ┆ ---          ┆ ---                ┆ ---                 │
+│ u32              ┆ str    ┆ str          ┆ str                   ┆ str        ┆ str           ┆ str            ┆ str           ┆ str                 ┆ str          ┆ bool               ┆ bool                │
+╞══════════════════╪════════╪══════════════╪═══════════════════════╪════════════╪═══════════════╪════════════════╪═══════════════╪═════════════════════╪══════════════╪════════════════════╪═════════════════════╡
+│ 465              ┆ PIF    ┆ 2009-10-05   ┆ 2009-10-03            ┆ 2026-09-30 ┆ null          ┆ 2015-03-31     ┆ 10100.0       ┆ 9.75                ┆ 84.0         ┆ false              ┆ false               │
+│ 480              ┆ PIF    ┆ 2009-10-06   ┆ 2009-10-05            ┆ 2026-09-30 ┆ null          ┆ 2012-10-31     ┆ 150000.0      ┆ 6.9                 ┆ 36.0         ┆ false              ┆ false               │
+│ 532              ┆ PIF    ┆ 2009-10-06   ┆ 2009-10-05            ┆ 2026-09-30 ┆ null          ┆ 2010-12-31     ┆ 50000.0       ┆ 7.75                ┆ 12.0         ┆ false              ┆ false               │
+│ 577              ┆ PIF    ┆ 2009-10-06   ┆ 2009-10-05            ┆ 2026-09-30 ┆ null          ┆ 2012-07-31     ┆ 40000.0       ┆ 6.25                ┆ 60.0         ┆ false              ┆ false               │
+│ 10849            ┆ PIF    ┆ 2009-12-24   ┆ 2009-12-08            ┆ 2026-09-30 ┆ null          ┆ 2012-12-31     ┆ 127000.0      ┆ 8.15                ┆ 60.0         ┆ false              ┆ false               │
+│ 10864            ┆ PIF    ┆ 2009-12-24   ┆ 2009-12-08            ┆ 2026-09-30 ┆ null          ┆ 2012-11-30     ┆ 63100.0       ┆ 6.0                 ┆ 120.0        ┆ false              ┆ false               │
+│ 10890            ┆ PIF    ┆ 2009-12-24   ┆ 2009-12-14            ┆ 2026-09-30 ┆ null          ┆ 2012-09-30     ┆ 200000.0      ┆ 4.75                ┆ 84.0         ┆ false              ┆ false               │
+│ 10959            ┆ PIF    ┆ 2009-12-24   ┆ 2009-12-23            ┆ 2026-09-30 ┆ null          ┆ 2012-10-31     ┆ 25000.0       ┆ 8.0                 ┆ 36.0         ┆ false              ┆ false               │
+│ 10999            ┆ PIF    ┆ 2009-12-24   ┆ 2009-12-22            ┆ 2026-09-30 ┆ null          ┆ 2010-05-31     ┆ 50000.0       ┆ 7.0                 ┆ 13.0         ┆ false              ┆ false               │
+│ 11305            ┆ PIF    ┆ 2009-12-24   ┆ 2009-12-17            ┆ 2026-09-30 ┆ null          ┆ 2014-12-31     ┆ 67500.0       ┆ 5.75                ┆ 84.0         ┆ false              ┆ false               │
+└──────────────────┴────────┴──────────────┴───────────────────────┴────────────┴───────────────┴────────────────┴───────────────┴─────────────────────┴──────────────┴────────────────────┴─────────────────────┘
+
+Sample: disbursed_after_snapshot — first 10 of 0; source_row_index is zero-based and is not a loan ID
+
+shape: (0, 12)
+┌──────────────────┬────────┬──────────────┬───────────────────────┬──────────┬───────────────┬────────────────┬───────────────┬─────────────────────┬──────────────┬────────────────────┬─────────────────────┐
+│ source_row_index ┆ status ┆ ApprovalDate ┆ FirstDisbursementDate ┆ AsOfDate ┆ ChargeOffDate ┆ PaidInFullDate ┆ GrossApproval ┆ InitialInterestRate ┆ TermInMonths ┆ approved_in_window ┆ disbursed_in_window │
+│ ---              ┆ ---    ┆ ---          ┆ ---                   ┆ ---      ┆ ---           ┆ ---            ┆ ---           ┆ ---                 ┆ ---          ┆ ---                ┆ ---                 │
+│ u32              ┆ str    ┆ str          ┆ str                   ┆ str      ┆ str           ┆ str            ┆ str           ┆ str                 ┆ str          ┆ bool               ┆ bool                │
+╞══════════════════╪════════╪══════════════╪═══════════════════════╪══════════╪═══════════════╪════════════════╪═══════════════╪═════════════════════╪══════════════╪════════════════════╪═════════════════════╡
+└──────────────────┴────────┴──────────────┴───────────────────────┴──────────┴───────────────┴────────────────┴───────────────┴─────────────────────┴──────────────┴────────────────────┴─────────────────────┘
+
+Sample: chargeoff_after_snapshot — first 10 of 2; source_row_index is zero-based and is not a loan ID
+
+shape: (2, 12)
+┌──────────────────┬────────┬──────────────┬───────────────────────┬────────────┬───────────────┬────────────────┬───────────────┬─────────────────────┬──────────────┬────────────────────┬─────────────────────┐
+│ source_row_index ┆ status ┆ ApprovalDate ┆ FirstDisbursementDate ┆ AsOfDate   ┆ ChargeOffDate ┆ PaidInFullDate ┆ GrossApproval ┆ InitialInterestRate ┆ TermInMonths ┆ approved_in_window ┆ disbursed_in_window │
+│ ---              ┆ ---    ┆ ---          ┆ ---                   ┆ ---        ┆ ---           ┆ ---            ┆ ---           ┆ ---                 ┆ ---          ┆ ---                ┆ ---                 │
+│ u32              ┆ str    ┆ str          ┆ str                   ┆ str        ┆ str           ┆ str            ┆ str           ┆ str                 ┆ str          ┆ bool               ┆ bool                │
+╞══════════════════╪════════╪══════════════╪═══════════════════════╪════════════╪═══════════════╪════════════════╪═══════════════╪═════════════════════╪══════════════╪════════════════════╪═════════════════════╡
+│ 447901           ┆ CHGOFF ┆ 2017-12-21   ┆ 2018-01-31            ┆ 2026-09-30 ┆ 2026-10-01    ┆ null           ┆ 50000.0       ┆ 10.74               ┆ 26.0         ┆ false              ┆ false               │
+│ 538405           ┆ CHGOFF ┆ 2019-08-14   ┆ 2019-08-31            ┆ 2026-09-30 ┆ 2026-10-01    ┆ null           ┆ 35000.0       ┆ 10.08               ┆ 35.0         ┆ false              ┆ false               │
+└──────────────────┴────────┴──────────────┴───────────────────────┴────────────┴───────────────┴────────────────┴───────────────┴─────────────────────┴──────────────┴────────────────────┴─────────────────────┘
+
+Sample: paid_before_disbursement — first 10 of 5; source_row_index is zero-based and is not a loan ID
+
+shape: (5, 12)
+┌──────────────────┬────────┬──────────────┬───────────────────────┬────────────┬───────────────┬────────────────┬───────────────┬─────────────────────┬──────────────┬────────────────────┬─────────────────────┐
+│ source_row_index ┆ status ┆ ApprovalDate ┆ FirstDisbursementDate ┆ AsOfDate   ┆ ChargeOffDate ┆ PaidInFullDate ┆ GrossApproval ┆ InitialInterestRate ┆ TermInMonths ┆ approved_in_window ┆ disbursed_in_window │
+│ ---              ┆ ---    ┆ ---          ┆ ---                   ┆ ---        ┆ ---           ┆ ---            ┆ ---           ┆ ---                 ┆ ---          ┆ ---                ┆ ---                 │
+│ u32              ┆ str    ┆ str          ┆ str                   ┆ str        ┆ str           ┆ str            ┆ str           ┆ str                 ┆ str          ┆ bool               ┆ bool                │
+╞══════════════════╪════════╪══════════════╪═══════════════════════╪════════════╪═══════════════╪════════════════╪═══════════════╪═════════════════════╪══════════════╪════════════════════╪═════════════════════╡
+│ 13315            ┆ PIF    ┆ 2010-01-12   ┆ 2010-01-12            ┆ 2026-09-30 ┆ null          ┆ 2010-01-01     ┆ 80200.0       ┆ 6.5                 ┆ 60.0         ┆ false              ┆ false               │
+│ 41608            ┆ PIF    ┆ 2010-08-12   ┆ 2022-11-07            ┆ 2026-09-30 ┆ null          ┆ 2022-10-31     ┆ 100000.0      ┆ 4.25                ┆ 74.0         ┆ false              ┆ false               │
+│ 103792           ┆ PIF    ┆ 2011-10-28   ┆ 2017-05-31            ┆ 2026-09-30 ┆ null          ┆ 2017-04-30     ┆ 150000.0      ┆ 3.75                ┆ 84.0         ┆ false              ┆ false               │
+│ 440937           ┆ PIF    ┆ 2017-11-15   ┆ 2022-04-19            ┆ 2026-09-30 ┆ null          ┆ 2022-03-31     ┆ 350000.0      ┆ 4.75                ┆ 84.0         ┆ false              ┆ false               │
+│ 537039           ┆ PIF    ┆ 2019-08-05   ┆ 2021-08-04            ┆ 2026-09-30 ┆ null          ┆ 2021-07-31     ┆ 100000.0      ┆ 7.25                ┆ 120.0        ┆ false              ┆ false               │
+└──────────────────┴────────┴──────────────┴───────────────────────┴────────────┴───────────────┴────────────────┴───────────────┴─────────────────────┴──────────────┴────────────────────┴─────────────────────┘
+
+Sample: disbursement_over_3_years_after_approval — first 10 of 2,150; source_row_index is zero-based and is not a loan ID
+
+shape: (10, 12)
+┌──────────────────┬────────┬──────────────┬───────────────────────┬────────────┬───────────────┬────────────────┬───────────────┬─────────────────────┬──────────────┬────────────────────┬─────────────────────┐
+│ source_row_index ┆ status ┆ ApprovalDate ┆ FirstDisbursementDate ┆ AsOfDate   ┆ ChargeOffDate ┆ PaidInFullDate ┆ GrossApproval ┆ InitialInterestRate ┆ TermInMonths ┆ approved_in_window ┆ disbursed_in_window │
+│ ---              ┆ ---    ┆ ---          ┆ ---                   ┆ ---        ┆ ---           ┆ ---            ┆ ---           ┆ ---                 ┆ ---          ┆ ---                ┆ ---                 │
+│ u32              ┆ str    ┆ str          ┆ str                   ┆ str        ┆ str           ┆ str            ┆ str           ┆ str                 ┆ str          ┆ bool               ┆ bool                │
+╞══════════════════╪════════╪══════════════╪═══════════════════════╪════════════╪═══════════════╪════════════════╪═══════════════╪═════════════════════╪══════════════╪════════════════════╪═════════════════════╡
+│ 155              ┆ PIF    ┆ 2009-10-02   ┆ 2012-11-01            ┆ 2026-09-30 ┆ null          ┆ 2013-09-30     ┆ 75000.0       ┆ 6.25                ┆ 84.0         ┆ false              ┆ false               │
+│ 409              ┆ PIF    ┆ 2009-10-05   ┆ 2017-03-01            ┆ 2026-09-30 ┆ null          ┆ 2018-05-31     ┆ 25000.0       ┆ 6.25                ┆ 84.0         ┆ false              ┆ false               │
+│ 643              ┆ PIF    ┆ 2009-10-06   ┆ 2015-01-02            ┆ 2026-09-30 ┆ null          ┆ 2016-03-31     ┆ 250000.0      ┆ 7.0                 ┆ 13.0         ┆ false              ┆ false               │
+│ 1279             ┆ PIF    ┆ 2009-10-13   ┆ 2016-09-01            ┆ 2026-09-30 ┆ null          ┆ 2016-10-31     ┆ 15000.0       ┆ 7.5                 ┆ 74.0         ┆ false              ┆ false               │
+│ 1829             ┆ PIF    ┆ 2009-10-16   ┆ 2012-11-01            ┆ 2026-09-30 ┆ null          ┆ 2016-03-31     ┆ 40000.0       ┆ 6.5                 ┆ 72.0         ┆ false              ┆ false               │
+│ 2053             ┆ PIF    ┆ 2009-10-19   ┆ 2015-12-01            ┆ 2026-09-30 ┆ null          ┆ 2016-11-30     ┆ 75000.0       ┆ 7.25                ┆ 84.0         ┆ false              ┆ false               │
+│ 2296             ┆ PIF    ┆ 2009-10-20   ┆ 2013-07-01            ┆ 2026-09-30 ┆ null          ┆ 2019-11-30     ┆ 50000.0       ┆ 7.5                 ┆ 78.0         ┆ false              ┆ false               │
+│ 2505             ┆ CHGOFF ┆ 2009-10-21   ┆ 2013-05-31            ┆ 2026-09-30 ┆ 2015-07-16    ┆ null           ┆ 50000.0       ┆ 5.25                ┆ 44.0         ┆ false              ┆ false               │
+│ 2524             ┆ PIF    ┆ 2009-10-21   ┆ 2014-04-01            ┆ 2026-09-30 ┆ null          ┆ 2014-08-31     ┆ 100000.0      ┆ 6.75                ┆ 84.0         ┆ false              ┆ false               │
+│ 2925             ┆ PIF    ┆ 2009-10-23   ┆ 2016-03-01            ┆ 2026-09-30 ┆ null          ┆ 2017-04-30     ┆ 35000.0       ┆ 4.0                 ┆ 70.0         ┆ false              ┆ false               │
+└──────────────────┴────────┴──────────────┴───────────────────────┴────────────┴───────────────┴────────────────┴───────────────┴─────────────────────┴──────────────┴────────────────────┴─────────────────────┘
+
+Rows belonging to exact duplicate groups: 2,022. Investigate provenance; do not automatically deduplicate.
+
+DATASET: FOIA_7a_FY2020_Present_asof_260930.csv
+
+Source: /Users/devin/Projects/SBA Lending Risk & Profitability Analysis/data/raw/20261122T211902673033Z/FOIA_7a_FY2020_Present_asof_260930.csv
+
+Exact duplicate source rows (not removed)
+
+shape: (1, 3)
+┌────────┬─────────────────────┬───────────────────────┐
+│ rows   ┆ distinct_exact_rows ┆ duplicate_excess_rows │
+│ ---    ┆ ---                 ┆ ---                   │
+│ u32    ┆ u32                 ┆ u32                   │
+╞════════╪═════════════════════╪═══════════════════════╡
+│ 403644 ┆ 403248              ┆ 396                   │
+└────────┴─────────────────────┴───────────────────────┘
+
+Conversion failures (not silently treated as valid missing data)
+
+shape: (10, 2)
+┌───────────────────────┬────────────────┐
+│ field                 ┆ parse_failures │
+│ ---                   ┆ ---            │
+│ str                   ┆ u32            │
+╞═══════════════════════╪════════════════╡
+│ AsOfDate              ┆ 0              │
+│ ApprovalDate          ┆ 0              │
+│ FirstDisbursementDate ┆ 0              │
+│ ChargeOffDate         ┆ 0              │
+│ PaidInFullDate        ┆ 0              │
+│ GrossApproval         ┆ 0              │
+│ SBAGuaranteedApproval ┆ 0              │
+│ InitialInterestRate   ┆ 0              │
+│ TermInMonths          ┆ 0              │
+│ GrossChargeOffAmount  ┆ 0              │
+└───────────────────────┴────────────────┘
+
+All source rows: 403,644 rows
+
+All source rows — status counts
+
+shape: (5, 2)
+┌────────┬────────┐
+│ status ┆ rows   │
+│ ---    ┆ ---    │
+│ str    ┆ u32    │
+╞════════╪════════╡
+│ CANCLD ┆ 52939  │
+│ CHGOFF ┆ 8202   │
+│ COMMIT ┆ 21481  │
+│ EXEMPT ┆ 246422 │
+│ PIF    ┆ 74600  │
+└────────┴────────┘
+
+All source rows — missing_disbursement
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 52939  ┆ 52939        ┆ 100.0       │
+│ CHGOFF ┆ 8202   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 21481  ┆ 21481        ┆ 100.0       │
+│ EXEMPT ┆ 246422 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 74600  ┆ 3            ┆ 0.004021    │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — zero_rate
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 52939  ┆ 12           ┆ 0.022668    │
+│ CHGOFF ┆ 8202   ┆ 5            ┆ 0.060961    │
+│ COMMIT ┆ 21481  ┆ 1            ┆ 0.004655    │
+│ EXEMPT ┆ 246422 ┆ 52           ┆ 0.021102    │
+│ PIF    ┆ 74600  ┆ 17           ┆ 0.022788    │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — missing_rate
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 52939  ┆ 2            ┆ 0.003778    │
+│ CHGOFF ┆ 8202   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 21481  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 246422 ┆ 5            ┆ 0.002029    │
+│ PIF    ┆ 74600  ┆ 1            ┆ 0.00134     │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — invalid_term
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 52939  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 8202   ┆ 10           ┆ 0.121921    │
+│ COMMIT ┆ 21481  ┆ 1            ┆ 0.004655    │
+│ EXEMPT ┆ 246422 ┆ 5            ┆ 0.002029    │
+│ PIF    ┆ 74600  ┆ 2            ┆ 0.002681    │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — disbursed_before_approval
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 52939  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 8202   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 21481  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 246422 ┆ 44           ┆ 0.017856    │
+│ PIF    ┆ 74600  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — disbursed_after_snapshot
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 52939  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 8202   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 21481  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 246422 ┆ 5            ┆ 0.002029    │
+│ PIF    ┆ 74600  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — chargeoff_after_snapshot
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 52939  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 8202   ┆ 18           ┆ 0.219459    │
+│ COMMIT ┆ 21481  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 246422 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 74600  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — paid_before_disbursement
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 52939  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 8202   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 21481  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 246422 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 74600  ┆ 21           ┆ 0.02815     │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — chargeoff_before_disbursement
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 52939  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 8202   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 21481  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 246422 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 74600  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — chargeoff_without_date
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 52939  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 8202   ┆ 11           ┆ 0.134114    │
+│ COMMIT ┆ 21481  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 246422 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 74600  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — chargeoff_without_positive_amount
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 52939  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 8202   ┆ 12           ┆ 0.146306    │
+│ COMMIT ┆ 21481  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 246422 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 74600  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — disbursement_over_3_years_after_approval
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 52939  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 8202   ┆ 3            ┆ 0.036576    │
+│ COMMIT ┆ 21481  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 246422 ┆ 45           ┆ 0.018261    │
+│ PIF    ┆ 74600  ┆ 64           ┆ 0.085791    │
+└────────┴────────┴──────────────┴─────────────┘
+
+All source rows — product and secondary-market mix
+
+shape: (4, 3)
+┌────────────────┬────────────────┬────────┐
+│ RevolverStatus ┆ SoldSecMrktInd ┆ rows   │
+│ ---            ┆ ---            ┆ ---    │
+│ str            ┆ str            ┆ u32    │
+╞════════════════╪════════════════╪════════╡
+│ N              ┆ null           ┆ 175348 │
+│ N              ┆ Y              ┆ 121642 │
+│ Y              ┆ null           ┆ 106646 │
+│ Y              ┆ Y              ┆ 8      │
+└────────────────┴────────────────┴────────┘
+
+Approval-window rows (all statuses): 204,450 rows
+
+Approval-window rows (all statuses) — status counts
+
+shape: (5, 2)
+┌────────┬────────┐
+│ status ┆ rows   │
+│ ---    ┆ ---    │
+│ str    ┆ u32    │
+╞════════╪════════╡
+│ CANCLD ┆ 29428  │
+│ CHGOFF ┆ 1062   │
+│ COMMIT ┆ 19463  │
+│ EXEMPT ┆ 144810 │
+│ PIF    ┆ 9687   │
+└────────┴────────┘
+
+Approval-window rows (all statuses) — missing_disbursement
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 29428  ┆ 29428        ┆ 100.0       │
+│ CHGOFF ┆ 1062   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 19463  ┆ 19463        ┆ 100.0       │
+│ EXEMPT ┆ 144810 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 9687   ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — zero_rate
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 29428  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 1062   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 19463  ┆ 1            ┆ 0.005138    │
+│ EXEMPT ┆ 144810 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 9687   ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — missing_rate
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 29428  ┆ 2            ┆ 0.006796    │
+│ CHGOFF ┆ 1062   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 19463  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 144810 ┆ 5            ┆ 0.003453    │
+│ PIF    ┆ 9687   ┆ 1            ┆ 0.010323    │
+└────────┴────────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — invalid_term
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 29428  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 1062   ┆ 1            ┆ 0.094162    │
+│ COMMIT ┆ 19463  ┆ 1            ┆ 0.005138    │
+│ EXEMPT ┆ 144810 ┆ 1            ┆ 0.000691    │
+│ PIF    ┆ 9687   ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — disbursed_before_approval
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 29428  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 1062   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 19463  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 144810 ┆ 27           ┆ 0.018645    │
+│ PIF    ┆ 9687   ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — disbursed_after_snapshot
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 29428  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 1062   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 19463  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 144810 ┆ 5            ┆ 0.003453    │
+│ PIF    ┆ 9687   ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — chargeoff_after_snapshot
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 29428  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 1062   ┆ 4            ┆ 0.376648    │
+│ COMMIT ┆ 19463  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 144810 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 9687   ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — paid_before_disbursement
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 29428  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 1062   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 19463  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 144810 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 9687   ┆ 13           ┆ 0.1342      │
+└────────┴────────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — chargeoff_before_disbursement
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 29428  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 1062   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 19463  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 144810 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 9687   ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — chargeoff_without_date
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 29428  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 1062   ┆ 2            ┆ 0.188324    │
+│ COMMIT ┆ 19463  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 144810 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 9687   ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — chargeoff_without_positive_amount
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 29428  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 1062   ┆ 2            ┆ 0.188324    │
+│ COMMIT ┆ 19463  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 144810 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 9687   ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — disbursement_over_3_years_after_approval
+
+shape: (5, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CANCLD ┆ 29428  ┆ 0            ┆ 0.0         │
+│ CHGOFF ┆ 1062   ┆ 0            ┆ 0.0         │
+│ COMMIT ┆ 19463  ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 144810 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 9687   ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Approval-window rows (all statuses) — product and secondary-market mix
+
+shape: (4, 3)
+┌────────────────┬────────────────┬───────┐
+│ RevolverStatus ┆ SoldSecMrktInd ┆ rows  │
+│ ---            ┆ ---            ┆ ---   │
+│ str            ┆ str            ┆ u32   │
+╞════════════════╪════════════════╪═══════╡
+│ N              ┆ null           ┆ 87752 │
+│ N              ┆ Y              ┆ 62840 │
+│ Y              ┆ null           ┆ 53857 │
+│ Y              ┆ Y              ┆ 1     │
+└────────────────┴────────────────┴───────┘
+
+Disbursement-window rows (all statuses): 160,046 rows
+
+Disbursement-window rows (all statuses) — status counts
+
+shape: (3, 2)
+┌────────┬────────┐
+│ status ┆ rows   │
+│ ---    ┆ ---    │
+│ str    ┆ u32    │
+╞════════╪════════╡
+│ CHGOFF ┆ 1166   │
+│ EXEMPT ┆ 148574 │
+│ PIF    ┆ 10306  │
+└────────┴────────┘
+
+Disbursement-window rows (all statuses) — missing_disbursement
+
+shape: (3, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1166   ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 148574 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 10306  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — zero_rate
+
+shape: (3, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1166   ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 148574 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 10306  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — missing_rate
+
+shape: (3, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1166   ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 148574 ┆ 5            ┆ 0.003365    │
+│ PIF    ┆ 10306  ┆ 1            ┆ 0.009703    │
+└────────┴────────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — invalid_term
+
+shape: (3, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1166   ┆ 1            ┆ 0.085763    │
+│ EXEMPT ┆ 148574 ┆ 1            ┆ 0.000673    │
+│ PIF    ┆ 10306  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — disbursed_before_approval
+
+shape: (3, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1166   ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 148574 ┆ 21           ┆ 0.014134    │
+│ PIF    ┆ 10306  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — disbursed_after_snapshot
+
+shape: (3, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1166   ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 148574 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 10306  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — chargeoff_after_snapshot
+
+shape: (3, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1166   ┆ 5            ┆ 0.428816    │
+│ EXEMPT ┆ 148574 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 10306  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — paid_before_disbursement
+
+shape: (3, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1166   ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 148574 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 10306  ┆ 15           ┆ 0.145546    │
+└────────┴────────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — chargeoff_before_disbursement
+
+shape: (3, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1166   ┆ 0            ┆ 0.0         │
+│ EXEMPT ┆ 148574 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 10306  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — chargeoff_without_date
+
+shape: (3, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1166   ┆ 2            ┆ 0.171527    │
+│ EXEMPT ┆ 148574 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 10306  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — chargeoff_without_positive_amount
+
+shape: (3, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1166   ┆ 2            ┆ 0.171527    │
+│ EXEMPT ┆ 148574 ┆ 0            ┆ 0.0         │
+│ PIF    ┆ 10306  ┆ 0            ┆ 0.0         │
+└────────┴────────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — disbursement_over_3_years_after_approval
+
+shape: (3, 4)
+┌────────┬────────┬──────────────┬─────────────┐
+│ status ┆ rows   ┆ flagged_rows ┆ flagged_pct │
+│ ---    ┆ ---    ┆ ---          ┆ ---         │
+│ str    ┆ u32    ┆ u32          ┆ f64         │
+╞════════╪════════╪══════════════╪═════════════╡
+│ CHGOFF ┆ 1166   ┆ 3            ┆ 0.25729     │
+│ EXEMPT ┆ 148574 ┆ 41           ┆ 0.027596    │
+│ PIF    ┆ 10306  ┆ 47           ┆ 0.456045    │
+└────────┴────────┴──────────────┴─────────────┘
+
+Disbursement-window rows (all statuses) — product and secondary-market mix
+
+shape: (4, 3)
+┌────────────────┬────────────────┬───────┐
+│ RevolverStatus ┆ SoldSecMrktInd ┆ rows  │
+│ ---            ┆ ---            ┆ ---   │
+│ str            ┆ str            ┆ u32   │
+╞════════════════╪════════════════╪═══════╡
+│ N              ┆ Y              ┆ 64250 │
+│ N              ┆ null           ┆ 55665 │
+│ Y              ┆ null           ┆ 40129 │
+│ Y              ┆ Y              ┆ 2     │
+└────────────────┴────────────────┴───────┘
+
+Field coverage by approval calendar year — counts
+
+shape: (8, 7)
+┌────────────────────────┬───────┬──────────────┬───────────┬──────────────────────┬─────────────────────────┬────────────────────────┐
+│ approval_calendar_year ┆ rows  ┆ missing_rate ┆ zero_rate ┆ missing_business_age ┆ unanswered_business_age ┆ missing_sale_indicator │
+│ ---                    ┆ ---   ┆ ---          ┆ ---       ┆ ---                  ┆ ---                     ┆ ---                    │
+│ i32                    ┆ u32   ┆ u32          ┆ u32       ┆ u32                  ┆ u32                     ┆ u32                    │
+╞════════════════════════╪═══════╪══════════════╪═══════════╪══════════════════════╪═════════════════════════╪════════════════════════╡
+│ 2019                   ┆ 11791 ┆ 0            ┆ 0         ┆ 108                  ┆ 2032                    ┆ 8299                   │
+│ 2020                   ┆ 39121 ┆ 0            ┆ 16        ┆ 83                   ┆ 1886                    ┆ 27588                  │
+│ 2021                   ┆ 52142 ┆ 0            ┆ 32        ┆ 0                    ┆ 29                      ┆ 35920                  │
+│ 2022                   ┆ 51752 ┆ 0            ┆ 38        ┆ 1                    ┆ 26                      ┆ 36618                  │
+│ 2023                   ┆ 58928 ┆ 0            ┆ 0         ┆ 0                    ┆ 65                      ┆ 41937                  │
+│ 2024                   ┆ 75697 ┆ 1            ┆ 0         ┆ 0                    ┆ 153                     ┆ 49681                  │
+│ 2025                   ┆ 68435 ┆ 5            ┆ 1         ┆ 0                    ┆ 67                      ┆ 45618                  │
+│ 2026                   ┆ 45778 ┆ 2            ┆ 0         ┆ 0                    ┆ 15                      ┆ 36333                  │
+└────────────────────────┴───────┴──────────────┴───────────┴──────────────────────┴─────────────────────────┴────────────────────────┘
+
+Business-age labels by approval calendar year — examine historical definition changes
+
+shape: (43, 3)
+┌────────────────────────┬────────────────────────────────────────┬───────┐
+│ approval_calendar_year ┆ BusinessAge                            ┆ rows  │
+│ ---                    ┆ ---                                    ┆ ---   │
+│ i32                    ┆ str                                    ┆ u32   │
+╞════════════════════════╪════════════════════════════════════════╪═══════╡
+│ 2019                   ┆ null                                   ┆ 108   │
+│ 2019                   ┆ Change of Ownership                    ┆ 1551  │
+│ 2019                   ┆ Existing or more than 2 years old      ┆ 6228  │
+│ 2019                   ┆ New Business or 2 years or less        ┆ 2     │
+│ 2019                   ┆ Startup, Loan Funds will Open Business ┆ 1870  │
+│ 2019                   ┆ Unanswered                             ┆ 2032  │
+│ 2020                   ┆ null                                   ┆ 83    │
+│ 2020                   ┆ Change of Ownership                    ┆ 5190  │
+│ 2020                   ┆ Existing or more than 2 years old      ┆ 21322 │
+│ 2020                   ┆ New Business or 2 years or less        ┆ 4595  │
+│ 2020                   ┆ Startup, Loan Funds will Open Business ┆ 6045  │
+│ 2020                   ┆ Unanswered                             ┆ 1886  │
+│ 2021                   ┆ Change of Ownership                    ┆ 6376  │
+│ 2021                   ┆ Existing or more than 2 years old      ┆ 26612 │
+│ 2021                   ┆ New Business or 2 years or less        ┆ 9994  │
+│ 2021                   ┆ Startup, Loan Funds will Open Business ┆ 9131  │
+│ 2021                   ┆ Unanswered                             ┆ 29    │
+│ 2022                   ┆ null                                   ┆ 1     │
+│ 2022                   ┆ Change of Ownership                    ┆ 5285  │
+│ 2022                   ┆ Existing or more than 2 years old      ┆ 26558 │
+│ 2022                   ┆ New Business or 2 years or less        ┆ 10968 │
+│ 2022                   ┆ Startup, Loan Funds will Open Business ┆ 8914  │
+│ 2022                   ┆ Unanswered                             ┆ 26    │
+│ 2023                   ┆ Change of Ownership                    ┆ 5061  │
+│ 2023                   ┆ Existing or more than 2 years old      ┆ 31786 │
+│ 2023                   ┆ New Business or 2 years or less        ┆ 11690 │
+│ 2023                   ┆ Startup, Loan Funds will Open Business ┆ 10326 │
+│ 2023                   ┆ Unanswered                             ┆ 65    │
+│ 2024                   ┆ Change of Ownership                    ┆ 6531  │
+│ 2024                   ┆ Existing or more than 2 years old      ┆ 45855 │
+│ 2024                   ┆ New Business or 2 years or less        ┆ 11926 │
+│ 2024                   ┆ Startup, Loan Funds will Open Business ┆ 11232 │
+│ 2024                   ┆ Unanswered                             ┆ 153   │
+│ 2025                   ┆ Change of Ownership                    ┆ 6943  │
+│ 2025                   ┆ Existing or more than 2 years old      ┆ 40614 │
+│ 2025                   ┆ New Business or 2 years or less        ┆ 10405 │
+│ 2025                   ┆ Startup, Loan Funds will Open Business ┆ 10406 │
+│ 2025                   ┆ Unanswered                             ┆ 67    │
+│ 2026                   ┆ Change of Ownership                    ┆ 6031  │
+│ 2026                   ┆ Existing or more than 2 years old      ┆ 25740 │
+│ 2026                   ┆ New Business or 2 years or less        ┆ 6625  │
+│ 2026                   ┆ Startup, Loan Funds will Open Business ┆ 7367  │
+│ 2026                   ┆ Unanswered                             ┆ 15    │
+└────────────────────────┴────────────────────────────────────────┴───────┘
+
+Sample: disbursed_before_approval — first 10 of 44; source_row_index is zero-based and is not a loan ID
+
+shape: (10, 12)
+┌──────────────────┬────────┬──────────────┬───────────────────────┬────────────┬───────────────┬────────────────┬───────────────┬─────────────────────┬──────────────┬────────────────────┬─────────────────────┐
+│ source_row_index ┆ status ┆ ApprovalDate ┆ FirstDisbursementDate ┆ AsOfDate   ┆ ChargeOffDate ┆ PaidInFullDate ┆ GrossApproval ┆ InitialInterestRate ┆ TermInMonths ┆ approved_in_window ┆ disbursed_in_window │
+│ ---              ┆ ---    ┆ ---          ┆ ---                   ┆ ---        ┆ ---           ┆ ---            ┆ ---           ┆ ---                 ┆ ---          ┆ ---                ┆ ---                 │
+│ u32              ┆ str    ┆ str          ┆ str                   ┆ str        ┆ str           ┆ str            ┆ str           ┆ str                 ┆ str          ┆ bool               ┆ bool                │
+╞══════════════════╪════════╪══════════════╪═══════════════════════╪════════════╪═══════════════╪════════════════╪═══════════════╪═════════════════════╪══════════════╪════════════════════╪═════════════════════╡
+│ 9399             ┆ EXEMPT ┆ 2019-12-11   ┆ 2019-12-09            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 3995000.0     ┆ 5.35                ┆ 312.0        ┆ false              ┆ false               │
+│ 41418            ┆ EXEMPT ┆ 2020-09-24   ┆ 2020-09-23            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 1172000.0     ┆ 5.5                 ┆ 300.0        ┆ false              ┆ false               │
+│ 50408            ┆ EXEMPT ┆ 2020-12-22   ┆ 2018-08-07            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 350000.0      ┆ 6.0                 ┆ 91.0         ┆ false              ┆ false               │
+│ 114592           ┆ EXEMPT ┆ 2022-04-02   ┆ 2022-01-08            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 118000.0      ┆ 5.85                ┆ 84.0         ┆ false              ┆ false               │
+│ 120672           ┆ EXEMPT ┆ 2022-05-16   ┆ 2021-05-20            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 153000.0      ┆ 5.54                ┆ 120.0        ┆ false              ┆ false               │
+│ 146513           ┆ EXEMPT ┆ 2022-11-03   ┆ 2022-10-04            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 333000.0      ┆ 8.75                ┆ 120.0        ┆ false              ┆ false               │
+│ 149737           ┆ EXEMPT ┆ 2022-11-28   ┆ 2022-01-06            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 370000.0      ┆ 9.75                ┆ 303.0        ┆ false              ┆ false               │
+│ 151001           ┆ EXEMPT ┆ 2022-12-06   ┆ 2022-02-15            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 388100.0      ┆ 6.5                 ┆ 300.0        ┆ false              ┆ false               │
+│ 152286           ┆ EXEMPT ┆ 2022-12-13   ┆ 2022-01-10            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 1671000.0     ┆ 7.75                ┆ 300.0        ┆ false              ┆ false               │
+│ 153582           ┆ EXEMPT ┆ 2022-12-21   ┆ 2022-02-15            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 756000.0      ┆ 6.65                ┆ 120.0        ┆ false              ┆ false               │
+└──────────────────┴────────┴──────────────┴───────────────────────┴────────────┴───────────────┴────────────────┴───────────────┴─────────────────────┴──────────────┴────────────────────┴─────────────────────┘
+
+Sample: disbursed_after_snapshot — first 10 of 5; source_row_index is zero-based and is not a loan ID
+
+shape: (5, 12)
+┌──────────────────┬────────┬──────────────┬───────────────────────┬────────────┬───────────────┬────────────────┬───────────────┬─────────────────────┬──────────────┬────────────────────┬─────────────────────┐
+│ source_row_index ┆ status ┆ ApprovalDate ┆ FirstDisbursementDate ┆ AsOfDate   ┆ ChargeOffDate ┆ PaidInFullDate ┆ GrossApproval ┆ InitialInterestRate ┆ TermInMonths ┆ approved_in_window ┆ disbursed_in_window │
+│ ---              ┆ ---    ┆ ---          ┆ ---                   ┆ ---        ┆ ---           ┆ ---            ┆ ---           ┆ ---                 ┆ ---          ┆ ---                ┆ ---                 │
+│ u32              ┆ str    ┆ str          ┆ str                   ┆ str        ┆ str           ┆ str            ┆ str           ┆ str                 ┆ str          ┆ bool               ┆ bool                │
+╞══════════════════╪════════╪══════════════╪═══════════════════════╪════════════╪═══════════════╪════════════════╪═══════════════╪═════════════════════╪══════════════╪════════════════════╪═════════════════════╡
+│ 312924           ┆ EXEMPT ┆ 2025-04-03   ┆ 2027-04-05            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 50000.0       ┆ 9.0                 ┆ 12.0         ┆ true               ┆ false               │
+│ 400806           ┆ EXEMPT ┆ 2026-09-22   ┆ 2026-10-01            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 250000.0      ┆ 9.75                ┆ 119.0        ┆ true               ┆ false               │
+│ 401537           ┆ EXEMPT ┆ 2026-09-24   ┆ 2026-10-01            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 300000.0      ┆ 10.25               ┆ 120.0        ┆ true               ┆ false               │
+│ 402164           ┆ EXEMPT ┆ 2026-09-28   ┆ 2026-10-01            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 350000.0      ┆ 9.75                ┆ 120.0        ┆ true               ┆ false               │
+│ 402716           ┆ EXEMPT ┆ 2026-09-29   ┆ 2026-10-01            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 120000.0      ┆ 11.5                ┆ 120.0        ┆ true               ┆ false               │
+└──────────────────┴────────┴──────────────┴───────────────────────┴────────────┴───────────────┴────────────────┴───────────────┴─────────────────────┴──────────────┴────────────────────┴─────────────────────┘
+
+Sample: chargeoff_after_snapshot — first 10 of 18; source_row_index is zero-based and is not a loan ID
+
+shape: (10, 12)
+┌──────────────────┬────────┬──────────────┬───────────────────────┬────────────┬───────────────┬────────────────┬───────────────┬─────────────────────┬──────────────┬────────────────────┬─────────────────────┐
+│ source_row_index ┆ status ┆ ApprovalDate ┆ FirstDisbursementDate ┆ AsOfDate   ┆ ChargeOffDate ┆ PaidInFullDate ┆ GrossApproval ┆ InitialInterestRate ┆ TermInMonths ┆ approved_in_window ┆ disbursed_in_window │
+│ ---              ┆ ---    ┆ ---          ┆ ---                   ┆ ---        ┆ ---           ┆ ---            ┆ ---           ┆ ---                 ┆ ---          ┆ ---                ┆ ---                 │
+│ u32              ┆ str    ┆ str          ┆ str                   ┆ str        ┆ str           ┆ str            ┆ str           ┆ str                 ┆ str          ┆ bool               ┆ bool                │
+╞══════════════════╪════════╪══════════════╪═══════════════════════╪════════════╪═══════════════╪════════════════╪═══════════════╪═════════════════════╪══════════════╪════════════════════╪═════════════════════╡
+│ 29707            ┆ CHGOFF ┆ 2020-06-16   ┆ 2021-04-28            ┆ 2026-09-30 ┆ 2026-10-01    ┆ null           ┆ 10000.0       ┆ 9.25                ┆ 56.0         ┆ false              ┆ false               │
+│ 67329            ┆ CHGOFF ┆ 2021-05-20   ┆ 2021-05-28            ┆ 2026-09-30 ┆ 2026-10-01    ┆ null           ┆ 25000.0       ┆ 5.5                 ┆ 4.0          ┆ false              ┆ false               │
+│ 99392            ┆ CHGOFF ┆ 2021-12-01   ┆ 2021-12-15            ┆ 2026-09-30 ┆ 2026-10-01    ┆ null           ┆ 200000.0      ┆ 5.75                ┆ 100.0        ┆ false              ┆ false               │
+│ 109074           ┆ CHGOFF ┆ 2022-02-23   ┆ 2022-03-08            ┆ 2026-09-30 ┆ 2026-10-01    ┆ null           ┆ 100000.0      ┆ 3.75                ┆ 72.0         ┆ false              ┆ false               │
+│ 120983           ┆ CHGOFF ┆ 2022-05-17   ┆ 2022-06-07            ┆ 2026-09-30 ┆ 2026-10-01    ┆ null           ┆ 115000.0      ┆ 6.25                ┆ 32.0         ┆ false              ┆ false               │
+│ 123575           ┆ CHGOFF ┆ 2022-06-02   ┆ 2022-07-08            ┆ 2026-09-30 ┆ 2026-10-01    ┆ null           ┆ 127800.0      ┆ 6.25                ┆ 74.0         ┆ false              ┆ false               │
+│ 133438           ┆ CHGOFF ┆ 2022-08-08   ┆ 2022-08-12            ┆ 2026-09-30 ┆ 2026-10-01    ┆ null           ┆ 79700.0       ┆ 8.45                ┆ 35.0         ┆ false              ┆ false               │
+│ 134091           ┆ CHGOFF ┆ 2022-08-12   ┆ 2022-08-30            ┆ 2026-09-30 ┆ 2026-10-01    ┆ null           ┆ 2125000.0     ┆ 8.0                 ┆ 72.0         ┆ false              ┆ false               │
+│ 141553           ┆ CHGOFF ┆ 2022-09-30   ┆ 2022-10-05            ┆ 2026-09-30 ┆ 2026-10-01    ┆ null           ┆ 570000.0      ┆ 8.25                ┆ 73.0         ┆ false              ┆ false               │
+│ 142237           ┆ CHGOFF ┆ 2022-10-04   ┆ 2022-10-28            ┆ 2026-09-30 ┆ 2026-10-01    ┆ null           ┆ 10000.0       ┆ 12.0                ┆ 73.0         ┆ false              ┆ false               │
+└──────────────────┴────────┴──────────────┴───────────────────────┴────────────┴───────────────┴────────────────┴───────────────┴─────────────────────┴──────────────┴────────────────────┴─────────────────────┘
+
+Sample: paid_before_disbursement — first 10 of 21; source_row_index is zero-based and is not a loan ID
+
+shape: (10, 12)
+┌──────────────────┬────────┬──────────────┬───────────────────────┬────────────┬───────────────┬────────────────┬───────────────┬─────────────────────┬──────────────┬────────────────────┬─────────────────────┐
+│ source_row_index ┆ status ┆ ApprovalDate ┆ FirstDisbursementDate ┆ AsOfDate   ┆ ChargeOffDate ┆ PaidInFullDate ┆ GrossApproval ┆ InitialInterestRate ┆ TermInMonths ┆ approved_in_window ┆ disbursed_in_window │
+│ ---              ┆ ---    ┆ ---          ┆ ---                   ┆ ---        ┆ ---           ┆ ---            ┆ ---           ┆ ---                 ┆ ---          ┆ ---                ┆ ---                 │
+│ u32              ┆ str    ┆ str          ┆ str                   ┆ str        ┆ str           ┆ str            ┆ str           ┆ str                 ┆ str          ┆ bool               ┆ bool                │
+╞══════════════════╪════════╪══════════════╪═══════════════════════╪════════════╪═══════════════╪════════════════╪═══════════════╪═════════════════════╪══════════════╪════════════════════╪═════════════════════╡
+│ 23406            ┆ PIF    ┆ 2020-04-20   ┆ 2025-09-01            ┆ 2026-09-30 ┆ null          ┆ 2025-08-31     ┆ 350000.0      ┆ 3.75                ┆ 120.0        ┆ false              ┆ true                │
+│ 25576            ┆ PIF    ┆ 2020-04-26   ┆ 2021-06-01            ┆ 2026-09-30 ┆ null          ┆ 2021-05-31     ┆ 500000.0      ┆ 4.0                 ┆ 12.0         ┆ false              ┆ false               │
+│ 25591            ┆ PIF    ┆ 2020-04-26   ┆ 2021-06-01            ┆ 2026-09-30 ┆ null          ┆ 2021-05-31     ┆ 500000.0      ┆ 3.25                ┆ 12.0         ┆ false              ┆ false               │
+│ 29787            ┆ PIF    ┆ 2020-06-17   ┆ 2021-08-04            ┆ 2026-09-30 ┆ null          ┆ 2021-07-31     ┆ 500000.0      ┆ 3.25                ┆ 12.0         ┆ false              ┆ false               │
+│ 68036            ┆ PIF    ┆ 2021-05-25   ┆ 2025-06-23            ┆ 2026-09-30 ┆ null          ┆ 2025-05-31     ┆ 50000.0       ┆ 5.49                ┆ 60.0         ┆ false              ┆ true                │
+│ 76678            ┆ PIF    ┆ 2021-07-23   ┆ 2023-08-09            ┆ 2026-09-30 ┆ null          ┆ 2023-07-31     ┆ 350000.0      ┆ 5.0                 ┆ 60.0         ┆ false              ┆ false               │
+│ 96505            ┆ PIF    ┆ 2021-11-02   ┆ 2022-04-25            ┆ 2026-09-30 ┆ null          ┆ 2022-03-31     ┆ 45000.0       ┆ 5.75                ┆ 60.0         ┆ false              ┆ false               │
+│ 109374           ┆ PIF    ┆ 2022-02-24   ┆ 2023-01-19            ┆ 2026-09-30 ┆ null          ┆ 2022-12-31     ┆ 75000.0       ┆ 6.0                 ┆ 13.0         ┆ false              ┆ false               │
+│ 208890           ┆ PIF    ┆ 2023-12-01   ┆ 2024-03-21            ┆ 2026-09-30 ┆ null          ┆ 2024-02-29     ┆ 25000.0       ┆ 10.74               ┆ 36.0         ┆ true               ┆ true                │
+│ 209686           ┆ PIF    ┆ 2023-12-07   ┆ 2023-12-07            ┆ 2026-09-30 ┆ null          ┆ 2023-11-30     ┆ 50000.0       ┆ 15.0                ┆ 120.0        ┆ true               ┆ true                │
+└──────────────────┴────────┴──────────────┴───────────────────────┴────────────┴───────────────┴────────────────┴───────────────┴─────────────────────┴──────────────┴────────────────────┴─────────────────────┘
+
+Sample: disbursement_over_3_years_after_approval — first 10 of 112; source_row_index is zero-based and is not a loan ID
+
+shape: (10, 12)
+┌──────────────────┬────────┬──────────────┬───────────────────────┬────────────┬───────────────┬────────────────┬───────────────┬─────────────────────┬──────────────┬────────────────────┬─────────────────────┐
+│ source_row_index ┆ status ┆ ApprovalDate ┆ FirstDisbursementDate ┆ AsOfDate   ┆ ChargeOffDate ┆ PaidInFullDate ┆ GrossApproval ┆ InitialInterestRate ┆ TermInMonths ┆ approved_in_window ┆ disbursed_in_window │
+│ ---              ┆ ---    ┆ ---          ┆ ---                   ┆ ---        ┆ ---           ┆ ---            ┆ ---           ┆ ---                 ┆ ---          ┆ ---                ┆ ---                 │
+│ u32              ┆ str    ┆ str          ┆ str                   ┆ str        ┆ str           ┆ str            ┆ str           ┆ str                 ┆ str          ┆ bool               ┆ bool                │
+╞══════════════════╪════════╪══════════════╪═══════════════════════╪════════════╪═══════════════╪════════════════╪═══════════════╪═════════════════════╪══════════════╪════════════════════╪═════════════════════╡
+│ 162              ┆ PIF    ┆ 2019-10-01   ┆ 2022-10-28            ┆ 2026-09-30 ┆ null          ┆ 2024-10-31     ┆ 5000.0        ┆ 9.5                 ┆ 120.0        ┆ false              ┆ false               │
+│ 809              ┆ PIF    ┆ 2019-10-07   ┆ 2022-10-28            ┆ 2026-09-30 ┆ null          ┆ 2024-10-31     ┆ 9900.0        ┆ 9.5                 ┆ 120.0        ┆ false              ┆ false               │
+│ 1021             ┆ CHGOFF ┆ 2019-10-08   ┆ 2024-12-29            ┆ 2026-09-30 ┆ 2026-08-06    ┆ null           ┆ 10000.0       ┆ 10.5                ┆ 102.0        ┆ false              ┆ true                │
+│ 2047             ┆ EXEMPT ┆ 2019-10-17   ┆ 2024-09-14            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 100000.0      ┆ 6.0                 ┆ 60.0         ┆ false              ┆ true                │
+│ 2625             ┆ PIF    ┆ 2019-10-22   ┆ 2022-11-28            ┆ 2026-09-30 ┆ null          ┆ 2024-10-31     ┆ 5000.0        ┆ 11.5                ┆ 120.0        ┆ false              ┆ false               │
+│ 2805             ┆ EXEMPT ┆ 2019-10-23   ┆ 2023-07-28            ┆ 2026-09-30 ┆ null          ┆ null           ┆ 5000.0        ┆ 9.5                 ┆ 120.0        ┆ false              ┆ false               │
+│ 2929             ┆ PIF    ┆ 2019-10-23   ┆ 2023-03-09            ┆ 2026-09-30 ┆ null          ┆ 2023-03-31     ┆ 30000.0       ┆ 5.5                 ┆ 12.0         ┆ false              ┆ false               │
+│ 4745             ┆ PIF    ┆ 2019-11-06   ┆ 2023-11-28            ┆ 2026-09-30 ┆ null          ┆ 2024-12-31     ┆ 9900.0        ┆ 10.25               ┆ 120.0        ┆ false              ┆ true                │
+│ 6356             ┆ PIF    ┆ 2019-11-19   ┆ 2023-02-27            ┆ 2026-09-30 ┆ null          ┆ 2023-10-31     ┆ 200000.0      ┆ 6.49                ┆ 60.0         ┆ false              ┆ false               │
+│ 7791             ┆ PIF    ┆ 2019-11-26   ┆ 2023-02-26            ┆ 2026-09-30 ┆ null          ┆ 2024-11-30     ┆ 5000.0        ┆ 9.25                ┆ 120.0        ┆ false              ┆ false               │
+└──────────────────┴────────┴──────────────┴───────────────────────┴────────────┴───────────────┴────────────────┴───────────────┴─────────────────────┴──────────────┴────────────────────┴─────────────────────┘
+
+Rows belonging to exact duplicate groups: 696. Investigate provenance; do not automatically deduplicate.
+
+NEXT DECISIONS: Define eligible origination and funded-loan populations separately; investigate date anomalies; preserve legitimate missing event dates; map borrower stages transparently; apply separate eligibility flags for credit timing and financial modeling in DuckDB SQL. Summary flags alone do not establish causes or prove duplicate loans.

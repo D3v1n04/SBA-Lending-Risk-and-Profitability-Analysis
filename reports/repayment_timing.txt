@@ -1,0 +1,25 @@
+SBA HISTORICAL REPAYMENT TIMING
+2026-11-24T23:13:47.773216+00:00
+
+PASS: Classified counts reconcile to all term-loan PIF records within 36 months.
+
+Proxy maturity = first disbursement + reported term.
+The 30-day band is an adjustable classification convention, not a contractual grace period.
+Reported terms may reflect modifications. Classification does not prove contractual prepayment.
+Original approval dollars are not repayment proceeds or outstanding balances.
+Unusable terms remain visible rather than being imputed.
+This report describes repayment events; it does not estimate a prepayment hazard.
+
+disbursement_fiscal_year | repayment_timing | repayment_records | original_approval_dollars | reported_term_up_to_36_months | reported_term_over_36_months | median_days_to_repayment
+2021 | 01: More than 30 days before proxy maturity | 7084 | 5623876800.00 | 233 | 6851 | 711.5
+2021 | 02: Within 30 days of proxy maturity | 77 | 20833000.00 | 77 | 0 | 716.0
+2021 | 03: More than 30 days after proxy maturity | 37 | 11492700.00 | 37 | 0 | 444.0
+2022 | 01: More than 30 days before proxy maturity | 5432 | 3757932900.00 | 133 | 5299 | 695.0
+2022 | 02: Within 30 days of proxy maturity | 40 | 22273900.00 | 40 | 0 | 736.5
+2022 | 03: More than 30 days after proxy maturity | 37 | 5713400.00 | 37 | 0 | 773.0
+2023 | 01: More than 30 days before proxy maturity | 5029 | 3009835200.00 | 146 | 4883 | 726.0
+2023 | 02: Within 30 days of proxy maturity | 45 | 15797700.00 | 45 | 0 | 758.0
+2023 | 03: More than 30 days after proxy maturity | 19 | 2663300.00 | 19 | 0 | 454.0
+
+Total repayments classified: 17,800
+Both processed CSVs unchanged.
