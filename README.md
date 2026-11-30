@@ -22,6 +22,14 @@ These are illustrative scenario results, not an optimized allocation, validated 
 
 The full Excel workbook is retained locally and excluded from Git because of its size.
 
+## Interactive Tableau dashboard
+
+[Explore SBA Lending | Allocation & Funding Risk](https://public.tableau.com/app/profile/devin.lee1444/viz/SBALendingAllocationFundingRisk/SBALendingOverview)
+
+Compare baseline and reallocated portfolio NPV by scenario, explore industry funding thresholds, and review outcomes across three historical vintages.
+
+![SBA lending Tableau dashboard](images/tableau_dashboard.png)
+
 ### Pricing and funding sensitivity
 
 ![FY2023 pricing and funding sensitivity](reports/notebook_results/pricing_funding_sensitivity.png)
